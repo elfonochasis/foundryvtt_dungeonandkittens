@@ -160,7 +160,7 @@ body:not(.dk-con-arte) .dk-editando .dk-sinfigura .dk-figura { width: 130px; hei
 .dk-usos { display: grid; gap: 4px; margin-bottom: 10px !important; & button { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 3px 0; & i { margin-top: 3px; color: #ffb433; } &[aria-pressed=true] { color: #a8956f; text-decoration: line-through; } } }
 .dk-barra { margin: 20px 0; }
 .dk-exp { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 22px; & .dk-cifra b { color: #ffb433; } & .dk-campo { flex: 1 1 200px; &.corto { flex: 0 1 110px; } } }
-.dk-mazmorra { padding-top: 26px; padding-bottom: 40px; & h2 { font-size: 58px !important; } & .dk-notas h3 { display: none; } }
+.dk-mazmorra { margin-top: -1px; padding-top: 27px; padding-bottom: 40px; & h2 { font-size: 58px !important; } & .dk-notas h3 { display: none; } }
 .dk-heridas { display: grid; gap: 8px; margin-bottom: 18px !important; & li { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: baseline; padding-bottom: 8px !important; border-bottom: 1px solid #5c3a22 !important; & b { color: #ff8a6b; font: 400 22px "DK Letrero", serif; } & em { font-weight: 600; } & button { width: 28px; height: 28px; display: grid; place-items: center; } } }
 @container dk (max-width: 720px) {
   .dk-nombre { font-size: 130px; } .dk-piso { padding-right: 22px; padding-left: 58px; } .dk-piso > h2 { font-size: 58px !important; } .dk-alturas { padding: 0; height: 660px; } .dk-fuerzas { right: 18px; bottom: 44px; } .dk-fuerza > p { width: 124px; & b { font-size: 60px; } } .dk-fuerza.amiaustad > p { width: 118px; & b { font-size: 42px; } } .dk-puntos { max-width: 170px; }
