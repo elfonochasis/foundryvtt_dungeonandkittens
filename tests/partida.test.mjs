@@ -112,7 +112,8 @@ test("todas las hojas se pintan y no hay textos sin traducir", async () => {
 test("quien instaló la 1.0 pasa de los dibujos viejos a los iconos nuevos", async () => {
   const { estrenarIconos } = await import("../module/arte.mjs"), viejo = "systems/dungeonandkittens/assets/gatos/miaugo";
   const a = G("Misty"); game.actors.set?.(a.id, a); await a.update({ img: `${viejo}.svg`, "prototypeToken.texture.src": `${viejo}-cara.svg` });
+  a.prototypeToken = { texture: { src: `${viejo}-cara.svg` } }; // El simulador no lo expone; Foundry sí.
   game.items ??= []; game.scenes ??= [];
   await estrenarIconos();
-  assert.equal(a.img, "systems/dungeonandkittens/assets/iconos/infancia-miaugo.svg"); assert.equal(a.prototypeToken.texture.src, a.img);
+  assert.equal(a.img, "systems/dungeonandkittens/assets/iconos/infancia-miaugo.svg"); assert.equal(a._source.prototypeToken.texture.src, a.img);
 });
