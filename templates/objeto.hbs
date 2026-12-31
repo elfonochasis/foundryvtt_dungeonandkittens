@@ -1,0 +1,15 @@
+<div class="dk-ficha {{doc.type}} {{atributo}}">
+  <header>
+    <div class="dk-figura"><img src="{{figura}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}></div>
+    <div><p class="dk-tipo">{{tipo}}</p>{{#if editando}}<input type="text" name="name" value="{{source.name}}" aria-label="{{L 'palabra.nombre'}}">{{else}}<h1>{{doc.name}}</h1>{{/if}}<p class="dk-pie">{{pie}}</p>
+      <p class="dk-enlaces">{{#if editable}}<button type="button" data-action="modo"><i class="fa-solid {{#if editando}}fa-check{{else}}fa-pencil{{/if}}"></i>{{#if editando}}{{L 'palabra.hecho'}}{{else}}{{L 'palabra.editar'}}{{/if}}</button>{{/if}}<button type="button" data-action="contar"><i class="fa-solid fa-comment"></i>{{L 'accion.contar'}}</button></p></div>
+  </header>
+  <div class="dk-papel">
+    {{#if esHechizo}}{{#if editando}}<div class="dk-dos"><label class="dk-campo"><span>{{L 'palabra.senda'}}</span><select name="system.senda">{{selectOptions sendas selected=source.system.senda}}</select></label><label class="dk-campo"><span>{{L 'palabra.nivelCorto'}}</span><input type="number" name="system.nivel" value="{{source.system.nivel}}" min="1" max="4"></label><label class="dk-campo"><span>{{L 'palabra.duracion'}}</span><select name="system.duracion">{{selectOptions duraciones selected=source.system.duracion}}</select></label></div>{{/if}}{{/if}}
+    {{#if esObjeto}}<div class="dk-interruptores"><label class="dk-casilla"><input type="checkbox" name="system.purrecioso"{{checked s.purrecioso}} {{#unless editable}}disabled{{/unless}}><span>{{L 'palabra.purrecioso'}}</span></label><label class="dk-casilla"><input type="checkbox" name="system.arma"{{checked s.arma}} {{#unless editable}}disabled{{/unless}}><span>{{L 'palabra.arma'}}</span></label><label class="dk-casilla"><input type="checkbox" name="system.libre"{{checked s.libre}} {{#unless editable}}disabled{{/unless}}><span>{{L 'palabra.libre'}}</span></label></div>{{/if}}
+    {{#if esInfancia}}<h3><small>{{L 'palabra.gatributo'}}</small>{{#if editando}}<input type="text" name="system.gatributo.nombre" value="{{source.system.gatributo.nombre}}" aria-label="{{L 'palabra.gatributo'}}">{{else}}{{s.gatributo.nombre}}{{/if}}</h3>{{#if editando}}<prose-mirror name="system.gatributo.texto" value="{{source.system.gatributo.texto}}" toggled>{{{gatributoHTML}}}</prose-mirror>{{else}}<div class="dk-texto">{{{gatributoHTML}}}</div>{{/if}}
+      <h3>{{L 'palabra.enMochila'}}</h3><ul class="dk-lineas">{{#each objetos}}<li>{{this}}</li>{{/each}}{{#if s.aElegir}}<li>{{L 'creacion.dosMas'}}</li>{{/if}}</ul>
+      {{#if editando}}<label class="dk-campo"><span>{{L 'palabra.categoria'}}</span><select name="system.categoria">{{selectOptions categorias selected=source.system.categoria}}</select></label>{{/if}}<h3>{{L 'palabra.descripcion'}}</h3>{{/if}}
+    {{#if editando}}<prose-mirror name="system.descripcion" value="{{source.system.descripcion}}" toggled data-document-uuid="{{doc.uuid}}">{{{html}}}</prose-mirror>{{else}}<div class="dk-texto">{{#if s.descripcion}}{{{html}}}{{else}}<p class="dk-nada">{{L 'vacio.descripcion'}}</p>{{/if}}</div>{{/if}}
+  </div>
+</div>

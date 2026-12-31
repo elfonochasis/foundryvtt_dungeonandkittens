@@ -1,0 +1,13 @@
+<div class="dk-tirar">
+  <div class="dk-eligeatr">{{#each atributos}}<label class="{{k}}"><input type="radio" name="atributo" value="{{k}}"{{#if sel}} checked{{/if}}><span class="dk-gato">{{> dkGato}}<b>{{v}}</b></span><em>{{L (concat 'atr.' k)}}</em></label>{{/each}}</div>
+  {{#if completo}}
+  <label class="dk-campo"><span>{{L 'palabra.habilidad'}}</span><select name="habilidad"><option value="">{{L 'palabra.ninguna'}}</option>
+    {{#if sabidas.length}}<optgroup label="{{L 'tirada.sabidas'}}">{{#each sabidas}}<option value="{{this}}"{{#if (eq this ../e.habilidad)}} selected{{/if}}>{{L (concat 'hab.' this)}}</option>{{/each}}</optgroup>{{/if}}
+    {{#if otras.length}}<optgroup label="{{L 'tirada.otras'}}">{{#each otras}}<option value="{{this}}"{{#if (eq this ../e.habilidad)}} selected{{/if}}>{{L (concat 'hab.' this)}}</option>{{/each}}</optgroup>{{/if}}</select></label>
+  {{#unless e.fija}}<fieldset class="dk-dificultad"><legend>{{L 'palabra.dificultad'}}</legend>{{#each dificultades}}<label><input type="radio" name="dificultad" value="{{d}}"{{#if sel}} checked{{/if}}><span>{{nombre}}</span></label>{{/each}}</fieldset>{{/unless}}
+  <div class="dk-circunstancias">{{#each circunstancias}}{{#unless (eq id 'habilidad')}}<label class="{{#if (gt signo 0)}}mas{{else}}menos{{/if}}"><input type="checkbox" name="c" value="{{id}}"{{#if marcado}} checked{{/if}}><span>{{nombre}}{{#if ejemplo}}<small>{{ejemplo}}</small>{{/if}}</span></label>{{/unless}}{{/each}}</div>
+  {{/if}}
+  <label class="dk-campo"><span>{{L 'palabra.motivo'}}</span><input type="text" name="motivo" value="{{e.motivo}}" placeholder="{{L 'tirada.motivoEj'}}"></label>
+  <label class="dk-campo"><span>{{L 'palabra.visibilidad'}}</span><select name="visibilidad">{{#each modos}}<option value="{{k}}"{{#if sel}} selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+  <p class="dk-cuantos"><span>{{L 'tirada.lanzas'}}</span> <b>3</b> <i></i><i></i><i></i><i hidden></i></p>
+</div>

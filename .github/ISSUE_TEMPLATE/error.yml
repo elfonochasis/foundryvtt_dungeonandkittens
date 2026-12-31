@@ -1,0 +1,15 @@
+name: Informar de un error
+description: Algo no funciona como dice el manual o el sistema
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes: { label: "Qué ha pasado", description: "Qué hacías, qué esperabas y qué pasó. Si es una regla, indica la página." }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: "Versiones", placeholder: "Dungeons & Kittens 1.0.1, Foundry 14.371" }
+    validations: { required: true }
+  - type: textarea
+    id: diagnostico
+    attributes: { label: "Diagnóstico", description: "Configurar ajustes → Dungeons & Kittens → Soporte y otros sistemas → Copiar diagnóstico" }

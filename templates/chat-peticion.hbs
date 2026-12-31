@@ -1,0 +1,7 @@
+<article class="dk-carta dk-peticion {{atributo}}">
+  <header><div><h3>{{#if motivo}}{{motivo}}{{else}}{{tipoTexto}}{{/if}}</h3><p>{{tipoTexto}} · {{atrTexto}}{{#if habTexto}} / {{habTexto}}{{/if}} · {{difTexto}}</p></div></header>
+  {{#if (eq tipo 'larga')}}<div class="dk-progreso" style="--p:{{pct}}%"><span>{{suma}} / {{meta}}</span></div>{{#if cada}}<p class="dk-pie">{{L 'peticion.cadaTexto' cada=cada}}{{#if limite}} {{L 'peticion.limiteTexto' n=respuestas.length max=limite}}{{/if}}</p>{{/if}}{{/if}}
+  {{#if filas.length}}<ul class="dk-respuestas">{{#each filas}}<li class="{{#if bien}}bien{{/if}}"><img src="{{img}}" alt=""><span>{{nombre}}</span><b>{{texto}}</b></li>{{/each}}</ul>{{/if}}
+  {{#if fin}}<p class="dk-hecho">{{fin}}</p>{{/if}}
+  <div class="dk-botones"><button type="button" data-dk="responder" class="dk-principal"><i class="fa-solid fa-dice"></i>{{L 'tirada.lanzar'}}</button><button type="button" data-dk="cerrarPeticion"><i class="fa-solid fa-lock"></i>{{L 'peticion.cerrar'}}</button></div>
+</article>

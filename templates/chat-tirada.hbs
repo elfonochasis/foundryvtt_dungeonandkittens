@@ -1,0 +1,24 @@
+<article class="dk-carta {{atributo}} r-{{clave}}">
+  <header>{{#if icono}}<img src="{{icono}}" alt="">{{else}}<img src="{{img}}" alt="">{{/if}}<div><h3>{{titulo}}</h3><p>{{nombre}} · {{atrTexto}} {{valor}}{{#if (eq modo 'accion')}} · {{difTexto}}{{/if}}{{#if (eq modo 'hechizo')}} · {{L 'palabra.nivel' n=dificultad}}{{/if}}</p></div></header>
+  {{#if motivo}}<p class="dk-motivo">{{motivo}}</p>{{/if}}
+  <div class="dk-dados">{{#each caras}}<button type="button" class="dk-dado {{#if bien}}bien{{/if}}{{#if otra}} otra{{/if}}" data-dk="relanzar" data-dk-fijo data-i="{{i}}" data-tooltip="{{L 'tirada.pulsaDado'}}" aria-label="{{v}}">{{> dkGato}}<b>{{v}}</b></button>{{/each}}{{#each quien}}<span class="dk-dado pata bien" data-tooltip="{{this}}"><i class="fa-solid fa-paw"></i></span>{{/each}}</div>
+  {{#if motivos.length}}<p class="dk-motivos">{{#each motivos}}<span class="{{#if mas}}mas{{else}}menos{{/if}}">{{#if mas}}+1{{else}}−1{{/if}} {{t}}</span>{{/each}}</p>{{/if}}
+  <p class="dk-resultado"><strong>{{exitosTexto}}</strong><b>{{rotulo}}</b></p>
+  <p class="dk-explica">{{#if final}}{{final}}{{else}}{{explica}}{{/if}}</p>
+  {{#if triple}}<p class="dk-triple"><b>{{L 'tirada.triple'}}</b> {{L 'tirada.tripleTexto'}}</p>{{/if}}
+  {{#if notas.length}}<ul class="dk-registro">{{#each notas}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  {{#if anulan}}<p class="dk-registro">{{anulan}}</p>{{/if}}
+  {{#each dadoA}}<p class="dk-hecho">{{L 'rina.pierde' nombre=nombre n=n}}</p>{{/each}}
+  {{#if guardados}}<p class="dk-hecho">{{L 'rina.guardados' n=guardados}}</p>{{/if}}{{#if estorbado}}<p class="dk-hecho">{{L 'rina.estorbado' nombre=estorbado}}</p>{{/if}}{{#if curado}}<p class="dk-hecho">{{curado}}</p>{{/if}}
+  <div class="dk-botones">
+    <button type="button" data-dk="amiaustad"><i class="fa-solid fa-paw"></i>{{L 'tirada.gastaAmiaustad'}}</button>
+    <button type="button" data-dk="complicarse"><i class="fa-solid fa-triangle-exclamation"></i>{{L 'tirada.complicarse'}}</button><button type="button" data-dk="conformarse"><i class="fa-solid fa-hand"></i>{{L 'tirada.conformarse'}}</button>
+    <button type="button" data-dk="surtir" class="dk-principal"><i class="fa-solid fa-wand-magic-sparkles"></i>{{L 'miaugia.surtir'}}</button><button type="button" data-dk="accidente"><i class="fa-solid fa-burst"></i>{{L 'miaugia.accidente'}}</button><button type="button" data-dk="aceptar"><i class="fa-solid fa-xmark"></i>{{L 'miaugia.aceptar'}}</button>
+    <button type="button" data-dk="absorber"><i class="fa-solid fa-shield-cat"></i>{{L 'rina.absorber'}}</button>
+    {{#if (eq modo 'ataque')}}{{#each blancos}}<button type="button" data-dk="golpear" data-uuid="{{uuid}}" class="dk-principal"><i class="fa-solid fa-heart-crack"></i>{{L 'rina.golpear' nombre=nombre n=../dano}}</button>{{else}}<button type="button" data-dk="golpear" class="dk-principal"><i class="fa-solid fa-heart-crack"></i>{{L 'rina.golpearBlanco' n=dano}}</button>{{/each}}{{/if}}
+    <button type="button" data-dk="guardar" class="dk-principal"><i class="fa-solid fa-shield-cat"></i>{{L 'rina.guardar'}}</button>
+    {{#if (eq modo 'estorbo')}}{{#each blancos}}<button type="button" data-dk="estorbar" data-uuid="{{uuid}}" class="dk-principal"><i class="fa-solid fa-person-falling"></i>{{L 'rina.estorbarA' nombre=nombre}}</button>{{else}}<button type="button" data-dk="estorbar" class="dk-principal"><i class="fa-solid fa-person-falling"></i>{{L 'rina.estorbarBlanco'}}</button>{{/each}}{{/if}}
+    <button type="button" data-dk="cuidado" class="dk-principal"><i class="fa-solid fa-heart"></i>{{L 'mesa.darCorazon'}}</button>
+    <button type="button" data-dk="deshacer"><i class="fa-solid fa-rotate-left"></i>{{L 'palabra.deshacer'}}</button>
+  </div>
+</article>

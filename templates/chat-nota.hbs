@@ -1,0 +1,6 @@
+<article class="dk-carta dk-nota">
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<div><h3>{{titulo}}</h3></div></header>
+  {{#if texto}}<p>{{texto}}</p>{{/if}}{{#if html}}<div class="dk-texto">{{{html}}}</div>{{/if}}
+  {{#if lista.length}}{{#if numerada}}<ol>{{#each lista}}<li>{{this}}</li>{{/each}}</ol>{{else}}<ul>{{#each lista}}<li>{{this}}</li>{{/each}}</ul>{{/if}}{{/if}}
+  {{#if pie}}<p class="dk-pie">{{pie}}</p>{{/if}}
+</article>

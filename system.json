@@ -1,0 +1,186 @@
+{
+  "id": "dungeonandkittens",
+  "title": "Dungeons & Kittens",
+  "type": "system",
+  "description": "Sistema no oficial de Dungeons & Kittens, el juego de aventuras de gatitos desterrados de EDGE Studio: creación guiada con las 18 infancias, tiradas con dados repetidos y Amiaustad, miaugia con accidentes, riñas de colmillos y de garras, 74 extras, las tablas del manual y el libro de la Narradora. La hoja es la torre de la Ciudad Rascador vista en corte. Hace falta el manual.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "dungeonandkittens.mjs"
+  ],
+  "styles": [
+    "styles/dungeonandkittens.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (interfaz en español)",
+      "path": "lang/es.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "gatito": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "extra": {
+        "htmlFields": [
+          "notas"
+        ]
+      }
+    },
+    "Item": {
+      "infancia": {
+        "htmlFields": [
+          "descripcion",
+          "gatributo.texto"
+        ]
+      },
+      "hechizo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "objeto": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "gatitos",
+      "label": "Gatitos listos para jugar",
+      "path": "packs/gatitos",
+      "type": "Actor",
+      "system": "dungeonandkittens",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "infancias",
+      "label": "Infancias",
+      "path": "packs/infancias",
+      "type": "Item",
+      "system": "dungeonandkittens",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "hechizos",
+      "label": "Hechizos",
+      "path": "packs/hechizos",
+      "type": "Item",
+      "system": "dungeonandkittens",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "objetos",
+      "label": "Objetos purreciosos",
+      "path": "packs/objetos",
+      "type": "Item",
+      "system": "dungeonandkittens",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "extras",
+      "label": "Extras",
+      "path": "packs/extras",
+      "type": "Actor",
+      "system": "dungeonandkittens",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tablas",
+      "label": "Tablas",
+      "path": "packs/tablas",
+      "type": "RollTable",
+      "system": "dungeonandkittens",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "reglas",
+      "label": "Reglas y ayuda",
+      "path": "packs/reglas",
+      "type": "JournalEntry",
+      "system": "dungeonandkittens",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Dungeons & Kittens",
+      "sorting": "m",
+      "color": "#7d3f7c",
+      "packs": [
+        "gatitos",
+        "infancias",
+        "hechizos",
+        "objetos",
+        "extras",
+        "tablas",
+        "reglas"
+      ]
+    }
+  ],
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "corazon",
+  "secondaryTokenAttribute": "amiaustad",
+  "socket": false,
+  "url": "https://github.com/elfonochasis/foundryvtt_dungeonandkittens",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_dungeonandkittens/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_dungeonandkittens/releases/latest/download/dungeonandkittens.zip",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_dungeonandkittens/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_dungeonandkittens#readme",
+  "license": "LICENSE.txt",
+  "media": [
+    {
+      "type": "setup",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_dungeonandkittens/main/docs/capturas/portada.jpg",
+      "thumbnail": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_dungeonandkittens/main/docs/capturas/portada.jpg"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_dungeonandkittens/main/docs/capturas/hoja.jpg"
+    }
+  ]
+}

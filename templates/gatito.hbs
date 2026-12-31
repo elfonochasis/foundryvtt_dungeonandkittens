@@ -1,0 +1,125 @@
+<div class="dk-hoja">
+<nav class="dk-ascensor" aria-label="{{L 'piso.ascensor'}}">
+  <span class="dk-cable" aria-hidden="true"><span class="dk-cabina"></span></span>
+  {{#each pisos}}<button type="button" data-action="piso" data-a="{{k}}" data-tooltip="{{nombre}}<br>{{sub}}" data-tooltip-direction="RIGHT" aria-label="{{nombre}}: {{sub}}"><i class="fa-solid {{icono}}"></i></button>{{/each}}
+  {{#if editable}}<button type="button" class="dk-lapiz" data-action="modo" data-tooltip="{{#if editando}}{{L 'palabra.jugar'}}{{else}}{{L 'palabra.editar'}}{{/if}}" data-tooltip-direction="RIGHT" aria-label="{{#if editando}}{{L 'palabra.jugar'}}{{else}}{{L 'palabra.editar'}}{{/if}}" aria-pressed="{{#if editando}}true{{else}}false{{/if}}"><i class="fa-solid {{#if editando}}fa-check{{else}}fa-pencil{{/if}}"></i></button>{{/if}}
+</nav>
+<div class="dk-torre">
+
+<section class="dk-piso dk-alturas{{#if s.fuera}} dk-caido{{/if}}" data-piso="alturas">
+  <div class="dk-cielo" aria-hidden="true"><i class="izq"></i><i class="der"></i></div>
+  <header class="dk-rotulo">
+    {{#if editando}}<input class="dk-nombre-campo" type="text" name="name" value="{{source.name}}" aria-label="{{L 'palabra.nombre'}}">
+    {{else}}<h1 class="dk-nombre">{{doc.name}}</h1>{{/if}}
+    {{#if g}}<p class="dk-linaje">{{#if infancia}}<b>{{infancia.name}}</b>{{/if}}{{#if editando}}<input type="text" name="system.rasgo" value="{{source.system.rasgo}}" placeholder="{{L 'palabra.rasgo'}}" aria-label="{{L 'palabra.rasgo'}}">{{else}}{{#if s.rasgo}}<span>{{s.rasgo}}</span>{{/if}}{{/if}}</p>
+    {{else}}<p class="dk-linaje"><b>{{bando}}</b></p>{{/if}}
+  </header>
+
+  <div class="dk-figura"><img src="{{doc.img}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}></div>
+
+  <div class="dk-farolillos" style="--n:{{corazones.length}}">
+    <svg class="dk-cuerda" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q50 33 100 1" vector-effect="non-scaling-stroke"/></svg>
+    {{#each corazones}}<button type="button" style="--i:{{@index}}" class="{{#if lleno}}lleno{{/if}}{{#if extra}} extra{{/if}}" data-action="punto" data-k="corazon" data-n="{{n}}" {{#unless ../editable}}disabled{{/unless}} aria-label="{{L 'palabra.corazon'}} {{n}}"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 54C10 38 4 28 5 18 6 8 20 3 30 16 40 3 54 8 55 18c1 10-5 20-25 36Z"/><path class="luz" d="M16 15c-4 1-6 5-5 9"/></svg></button>{{/each}}
+  </div>
+  <p class="dk-cifra dk-cifra-corazon"><b>{{s.corazon.value}}</b><span>{{L 'palabra.corazon'}}<small>{{corazonTexto}}</small></span></p>
+
+  <div class="dk-postes">
+    {{#each atributos}}<div class="dk-poste {{k}}" style="--v:{{alto}}">
+      <button type="button" class="dk-gato" data-action="atributo" data-k="{{k}}" data-prueba="atributo:{{k}}" data-nombre="{{nombre}}" draggable="true" data-tooltip="{{texto}}" aria-label="{{nombre}}: {{v}}">{{> dkGato}}<b>{{v}}</b></button>
+      <span class="dk-tronco" aria-hidden="true"></span>
+      <span class="dk-placa">{{nombre}}</span>
+      {{#if ../editando}}<input type="number" name="system.atributos.{{k}}" value="{{base}}" min="0" max="9" aria-label="{{nombre}}">{{/if}}
+    </div>{{/each}}
+  </div>
+  {{#if g}}<div class="dk-patitas" data-tooltip="{{L 'consejo.amiaustad'}}">
+    <p class="dk-cifra"><b>{{s.amiaustad.value}}</b><span>{{L 'palabra.amiaustad'}}<small>{{amiaustadTexto}}</small></span></p>
+    <div>{{#each patitas}}<button type="button" class="{{#if lleno}}lleno{{/if}}" data-action="punto" data-k="amiaustad" data-n="{{n}}" {{#unless ../editable}}disabled{{/unless}} aria-label="{{L 'palabra.amiaustad'}} {{n}}"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 27c9 0 19 12 18 20-1 9-10 7-18 7s-17 2-18-7c-1-8 9-20 18-20Z"/><ellipse cx="11" cy="25" rx="6.5" ry="9" transform="rotate(-24 11 25)"/><ellipse cx="23" cy="13" rx="6.5" ry="9.5"/><ellipse cx="38" cy="13" rx="6.5" ry="9.5"/><ellipse cx="50" cy="25" rx="6.5" ry="9" transform="rotate(24 50 25)"/></svg></button>{{/each}}</div>
+  </div>{{/if}}
+  {{#if s.fuera}}<p class="dk-sello">{{L 'palabra.fuera'}}{{#if editable}}<button type="button" data-action="fuera">{{L 'palabra.vuelve'}}</button>{{/if}}</p>{{/if}}
+</section>
+<div class="dk-forjado" aria-hidden="true"></div>
+
+<section class="dk-piso dk-escuela" data-piso="escuela">
+{{#if nueva}}{{#if editable}}<div class="dk-aviso"><p>{{L 'creacion.invita'}}</p><button type="button" class="dk-principal" data-action="crear"><i class="fa-solid fa-cat"></i>{{L 'creacion.titulo'}}</button></div>{{/if}}{{/if}}
+{{#if rina}}<div class="dk-rina {{#if rina.garras}}garras{{/if}}">
+  <p><b>{{rina.tipo}}</b><span>{{#if rina.leToca}}{{L 'rina.puedesActuar'}}{{else}}{{L 'rina.espera'}}{{/if}}{{#if rina.reserva}} · {{L 'rina.defensa' n=rina.reserva}}{{/if}}</span></p>
+  <div class="dk-acciones">
+    <button type="button" class="agresiva" data-action="atacar"><i class="fa-solid fa-hand-fist"></i>{{L 'accion.atacar'}}</button><button type="button" class="agresiva" data-action="estorbar"><i class="fa-solid fa-person-falling"></i>{{L 'accion.estorbar'}}</button>
+    <button type="button" data-action="defender"><i class="fa-solid fa-shield-cat"></i>{{L 'accion.defender'}}</button><button type="button" data-action="ayudar"><i class="fa-solid fa-handshake-angle"></i>{{L 'accion.ayudar'}}</button><button type="button" data-action="moverse"><i class="fa-solid fa-person-running"></i>{{L 'accion.moverse'}}</button>
+    {{#if rina.garras}}<button type="button" data-action="huir"><i class="fa-solid fa-door-open"></i>{{L 'accion.huir'}}</button><button type="button" data-action="rendirse"><i class="fa-solid fa-flag"></i>{{L 'accion.rendirse'}}</button>{{else}}<button type="button" data-action="levantar"><i class="fa-solid fa-hands"></i>{{L 'accion.levantar'}}</button>{{/if}}
+  </div>
+</div>{{/if}}
+  <div class="dk-friso" aria-hidden="true"></div>
+  <h2>{{L 'piso.escuela'}}<small>{{L 'piso.escuelaSub'}}</small></h2>
+  {{#unless g}}{{#if editando}}<label class="dk-campo dk-descripcion"><textarea name="system.descripcion" rows="3" aria-label="{{L 'palabra.descripcion'}}">{{source.system.descripcion}}</textarea></label>{{else}}{{#if s.descripcion}}<p class="dk-papel dk-descripcion">{{s.descripcion}}</p>{{/if}}{{/if}}{{/unless}}
+  {{#if editando}}<div class="dk-papel"><p class="dk-pie">{{L 'consejo.habilidades'}}</p><ul class="dk-lista-hab">{{#each todas}}<li><button type="button" class="{{#if sabe}}sabe{{/if}}" data-action="habilidad" data-k="{{k}}" aria-pressed="{{#if sabe}}true{{else}}false{{/if}}">{{nombre}}</button></li>{{/each}}</ul></div>
+  {{else}}
+  <ul class="dk-sabidas">{{#each sabidas}}<li><button type="button" data-action="habilidad" data-k="{{k}}" data-prueba="habilidad:{{k}}" data-nombre="{{nombre}}" draggable="true" data-tooltip="{{texto}}" class="{{atributo}}"><span>{{nombre}}</span><em>{{L 'palabra.ventaja'}}</em></button></li>{{else}}<li class="dk-nada">{{L 'vacio.habilidades'}}</li>{{/each}}</ul>
+  {{#if g}}<div class="dk-papel"><h3>{{L 'piso.otras'}}</h3><ul class="dk-lista-hab">{{#each otras}}<li><button type="button" data-action="habilidad" data-k="{{k}}" data-prueba="habilidad:{{k}}" data-nombre="{{nombre}}" draggable="true" data-tooltip="{{texto}}">{{nombre}}</button></li>{{/each}}</ul></div>{{/if}}
+  {{/if}}
+</section>
+<div class="dk-forjado" aria-hidden="true"></div>
+
+<section class="dk-piso dk-biblioteca" data-piso="biblioteca">
+  <div class="dk-friso" aria-hidden="true"></div>
+  <h2>{{L 'piso.biblioteca'}}<small>{{L 'piso.bibliotecaSub'}}</small></h2>
+  {{#if sinMiaugia}}<p class="dk-alerta">{{L 'miaugia.herido'}}</p>{{/if}}
+  <div class="dk-libreta">
+    <ul>{{#each hechizos}}<li class="dk-hechizo draggable {{atributo}}{{#if s.gastado}} gastado{{/if}}" data-item-id="{{id}}" draggable="true">
+      <button type="button" class="dk-lanzar" data-action="lanzar" aria-label="{{L 'accion.lanzar'}}: {{nombre}}" data-tooltip="{{#if s.gastado}}{{#if s.gratis}}{{L 'miaugia.gratis'}}{{else}}{{L 'miaugia.reactivar'}}{{/if}}{{else}}{{L 'accion.lanzar'}}{{/if}}"><img src="{{img}}" alt=""><b>{{s.nivel}}</b></button>
+      <div><button type="button" class="dk-titulo" data-action="abrirItem">{{nombre}}</button><small>{{senda}}{{#if dura}} · {{dura}}{{/if}}</small><div class="dk-texto">{{{s.descripcion}}}</div></div>
+      <span class="dk-mandos">{{#if ../editable}}<button type="button" class="dk-vela" data-action="gastado" data-tooltip="{{#if s.gastado}}{{L 'miaugia.marcarListo'}}{{else}}{{L 'miaugia.marcarGastado'}}{{/if}}" aria-label="{{#if s.gastado}}{{L 'miaugia.gastado'}}{{else}}{{L 'miaugia.listo'}}{{/if}}" aria-pressed="{{#if s.gastado}}true{{else}}false{{/if}}"><svg viewBox="0 0 24 40" aria-hidden="true"><path class="llama" d="M12 1c6 7 6 12 0 15-6-3-6-8 0-15Z"/><path class="cera" d="M6 19h12v18H6Z"/></svg></button>{{/if}}
+        <button type="button" data-action="contar" data-tooltip="{{L 'accion.contar'}}" aria-label="{{L 'accion.contar'}}"><i class="fa-solid fa-comment"></i></button>{{#if ../editando}}<button type="button" data-action="borrarItem" data-tooltip="{{L 'palabra.borrar'}}" aria-label="{{L 'palabra.borrar'}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</span>
+    </li>{{else}}<li class="dk-nada">{{L 'vacio.hechizos'}}</li>{{/each}}</ul>
+    {{#if activos.length}}<p class="dk-activos"><b>{{L 'miaugia.activos'}}</b>{{#each activos}}<span data-item-id="{{id}}">{{nombre}} <small>{{dura}}</small>{{#if ../editable}}<button type="button" data-action="apagar" aria-label="{{L 'miaugia.apagar'}}" data-tooltip="{{L 'miaugia.apagar'}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</span>{{/each}}</p>{{/if}}
+    {{#if editable}}<p class="dk-enlaces"><button type="button" data-action="compendio" data-pack="hechizos"><i class="fa-solid fa-book"></i>{{L 'pack.hechizos'}}</button>{{#if editando}}<button type="button" data-action="nuevo" data-tipo="hechizo"><i class="fa-solid fa-plus"></i>{{L 'palabra.hechizoNuevo'}}</button>{{/if}}</p>{{/if}}
+  </div>
+</section>
+<div class="dk-forjado" aria-hidden="true"></div>
+
+<section class="dk-piso dk-mercado" data-piso="mercado">
+  <div class="dk-friso" aria-hidden="true"></div>
+  <h2>{{L 'piso.mercado'}}<small>{{L 'piso.mercadoSub'}}</small></h2>
+  <div class="dk-mochila{{#if demas}} rebosa{{/if}}">
+    <div class="dk-solapa" aria-hidden="true"></div>
+    <p class="dk-cuenta">{{#if g}}{{L 'palabra.huecos' v=ocupados max=huecos}}{{else}}{{L 'palabra.purreciosos'}}{{/if}}</p>
+    <ul class="dk-bolsillos">{{#each mochila}}{{> dkObjeto editando=../editando editable=../editable g=../g}}{{/each}}{{#each vacios}}<li class="dk-hueco">{{#if ../editable}}<button type="button" data-action="nuevo" data-tipo="objeto"><i class="fa-solid fa-plus"></i>{{L 'palabra.hueco'}}</button>{{else}}{{L 'palabra.hueco'}}{{/if}}</li>{{/each}}</ul>
+    {{#if libres.length}}<h3>{{L 'palabra.sinHueco'}}</h3><ul class="dk-bolsillos">{{#each libres}}{{> dkObjeto editando=../editando editable=../editable g=../g}}{{/each}}</ul>{{/if}}
+  </div>
+  {{#if g}}<div class="dk-papel dk-petate"><h3>{{L 'petate.titulo'}}</h3><ul>{{#each comunes}}<li data-item-id="{{id}}" class="draggable" draggable="true"><button type="button" data-action="abrirItem">{{nombre}}</button>{{#if ../editando}}<button type="button" data-action="borrarItem" aria-label="{{L 'palabra.borrar'}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{else}}<li class="dk-nada">{{L 'vacio.petate'}}</li>{{/each}}</ul>
+    <div class="dk-monedas"><img src="systems/dungeonandkittens/assets/iconos/moneda.svg" alt=""><b>{{monedas}}</b>{{#if editable}}<button type="button" data-action="moneda" data-d="-0.5" aria-label="{{L 'moneda.menos'}}" data-tooltip="{{L 'moneda.menos'}}"><i class="fa-solid fa-minus"></i></button><button type="button" data-action="moneda" data-d="0.5" aria-label="{{L 'moneda.mas'}}" data-tooltip="{{L 'moneda.mas'}}"><i class="fa-solid fa-plus"></i></button>{{/if}}</div>
+  </div>{{/if}}
+  {{#if cofre.length}}<div class="dk-papel dk-cofre"><h3>{{L 'palabra.cofre'}}</h3><ul class="dk-bolsillos">{{#each cofre}}{{> dkObjeto editando=../editando editable=../editable g=../g}}{{/each}}</ul></div>{{/if}}
+  {{#if editable}}<p class="dk-enlaces"><button type="button" data-action="compendio" data-pack="objetos"><i class="fa-solid fa-book"></i>{{L 'pack.objetos'}}</button>{{#if editando}}<button type="button" data-action="nuevo" data-tipo="comun"><i class="fa-solid fa-plus"></i>{{L 'palabra.objetoComun'}}</button>{{/if}}</p>{{/if}}
+</section>
+<div class="dk-forjado" aria-hidden="true"></div>
+
+{{#if g}}<section class="dk-piso dk-taberna" data-piso="taberna">
+  <div class="dk-friso" aria-hidden="true"></div>
+  <h2>{{L 'piso.taberna'}}<small>{{L 'piso.tabernaSub'}}</small></h2>
+  <div class="dk-mesa">
+    <article class="dk-papel dk-gatributo">{{#if infancia}}<h3><small>{{L 'palabra.gatributo'}}</small>{{inf.gatributo.nombre}}</h3><div class="dk-texto">{{{gatributoHTML}}}</div><p class="dk-enlaces"><button type="button" data-action="contarGatributo"><i class="fa-solid fa-comment"></i>{{L 'accion.contar'}}</button><button type="button" data-action="abrirItem" data-item-id="{{infancia.id}}"><i class="fa-solid fa-baby"></i>{{infancia.name}}</button></p>{{else}}<p class="dk-nada">{{L 'vacio.infancia'}}</p>{{/if}}</article>
+    <article class="dk-papel dk-rasgo"><h3><small>{{L 'palabra.rasgo'}}</small>{{#if s.rasgo}}{{s.rasgo}}{{else}}{{L 'palabra.sinRasgo'}}{{/if}}</h3>
+      <p class="dk-usos"><button type="button" data-action="rasgoMarca" data-k="rasgoBien" aria-pressed="{{#if s.rasgoBien}}true{{else}}false{{/if}}" {{#unless editable}}disabled{{/unless}}><i class="{{#if s.rasgoBien}}fa-solid fa-square-check{{else}}fa-regular fa-square{{/if}}"></i>{{L 'rasgo2.bien'}}</button><button type="button" data-action="rasgoMarca" data-k="rasgoMal" aria-pressed="{{#if s.rasgoMal}}true{{else}}false{{/if}}" {{#unless editable}}disabled{{/unless}}><i class="{{#if s.rasgoMal}}fa-solid fa-square-check{{else}}fa-regular fa-square{{/if}}"></i>{{L 'rasgo2.mal'}}</button></p>
+      {{#if editable}}{{#unless s.rasgoMal}}<button type="button" class="dk-secundario" data-action="lio"><i class="fa-solid fa-face-grin-beam-sweat"></i>{{L 'accion.lio'}}</button>{{/unless}}{{/if}}</article>
+  </div>
+  {{#if editable}}<div class="dk-acciones dk-barra"><button type="button" data-action="abrazar"><i class="fa-solid fa-heart"></i>{{L 'accion.abrazar'}}</button><button type="button" data-action="cuidar"><i class="fa-solid fa-kit-medical"></i>{{L 'accion.cuidar'}}</button></div>{{/if}}
+  <div class="dk-papel dk-exp">
+    <p class="dk-cifra"><b>{{s.experiencia.value}}</b><span>{{L 'palabra.experiencia'}}<small>{{L 'palabra.total' n=s.experiencia.total}}</small></span></p>
+    <label class="dk-campo"><span>{{L 'palabra.meta'}}</span><input type="text" name="system.meta" value="{{source.system.meta}}" placeholder="{{L 'vacio.meta'}}" {{#unless editable}}disabled{{/unless}}></label>
+    {{#if editable}}<button type="button" class="dk-principal" data-action="mejorar"><i class="fa-solid fa-star"></i>{{L 'mejora.gastar'}}</button>{{/if}}
+    {{#if editando}}<label class="dk-campo corto"><span>{{L 'palabra.experiencia'}}</span><input type="text" inputmode="numeric" data-suma data-dtype="Number" name="system.experiencia.value" value="{{source.system.experiencia.value}}"></label><label class="dk-campo corto"><span>{{L 'palabra.totalCorto'}}</span><input type="number" name="system.experiencia.total" value="{{source.system.experiencia.total}}" min="0"></label><label class="dk-campo corto"><span>{{L 'mejora.huecos'}}</span><input type="number" name="system.huecos" value="{{source.system.huecos}}" min="0"></label>{{/if}}
+  </div>
+</section>
+<div class="dk-forjado" aria-hidden="true"></div>{{/if}}
+
+<section class="dk-piso dk-mazmorra" data-piso="mazmorra">
+  <div class="dk-friso" aria-hidden="true"></div>
+  <h2>{{L 'piso.mazmorra'}}<small>{{L 'piso.mazmorraSub'}}</small></h2>
+  {{#if heridas.length}}<ul class="dk-heridas">{{#each heridas}}<li><b>{{nombre}}</b><span>{{texto}}{{#if quedan}} <em>{{quedan}}</em>{{/if}}</span>{{#if ../editable}}<button type="button" data-action="quitarHerida" data-id="{{id}}" data-tooltip="{{L 'herida.quitar'}}" aria-label="{{L 'herida.quitar'}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}</ul>{{/if}}
+  {{#unless g}}{{#if editando}}<div class="dk-papel dk-dos"><label class="dk-campo"><span>{{L 'palabra.bando'}}</span><select name="system.bando">{{selectOptions bandos selected=source.system.bando}}</select></label><label class="dk-campo"><span>{{L 'palabra.corazonTope'}}</span><input type="number" name="system.corazon.tope" value="{{source.system.corazon.tope}}" min="0" placeholder="{{s.corazon.max}}"></label></div>{{/if}}{{/unless}}
+  <div class="dk-papel dk-notas"><h3>{{L 'palabra.notas'}}</h3>{{#if editable}}<prose-mirror name="system.notas" value="{{source.system.notas}}" toggled data-document-uuid="{{doc.uuid}}">{{{notasHTML}}}</prose-mirror>{{else}}{{{notasHTML}}}{{/if}}</div>
+  {{#unless g}}{{#if s.pagina}}<p class="dk-pie claro">{{L 'palabra.pagina' n=s.pagina}} · {{s.original}}</p>{{/if}}{{/unless}}
+  {{#if g}}{{#if editando}}<p class="dk-enlaces"><button type="button" data-action="crear"><i class="fa-solid fa-cat"></i>{{L 'creacion.rehacer'}}</button></p>{{/if}}{{/if}}
+</section>
+</div></div>

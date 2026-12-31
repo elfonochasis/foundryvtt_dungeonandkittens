@@ -1,0 +1,11 @@
+<li class="dk-cosa draggable" data-item-id="{{id}}" draggable="true">
+  <button type="button" class="dk-icono" data-action="contar" data-tooltip="{{L 'accion.contar'}}" aria-label="{{L 'accion.contar'}}: {{nombre}}"><img src="{{img}}" alt=""></button>
+  <button type="button" class="dk-titulo" data-action="abrirItem" data-tooltip="{{dkConsejo i}}">{{nombre}}</button>
+  {{#if s.arma}}<i class="fa-solid fa-khanda" data-tooltip="{{L 'palabra.arma'}}"></i>{{/if}}
+  {{#if editable}}<span class="dk-mandos">
+    <button type="button" data-action="cofre" data-tooltip="{{#if s.cofre}}{{L 'accion.sacar'}}{{else}}{{L 'accion.guardar'}}{{/if}}" aria-label="{{L 'palabra.cofre'}}"><i class="fa-solid {{#if s.cofre}}fa-arrow-up-from-bracket{{else}}fa-box-archive{{/if}}"></i></button>
+    <button type="button" data-action="pasar" data-tooltip="{{L 'accion.pasar'}}" aria-label="{{L 'accion.pasar'}}"><i class="fa-solid fa-hand-holding"></i></button>
+    {{#if editando}}{{#if g}}{{#if s.purrecioso}}<button type="button" data-action="vender" data-tooltip="{{L 'accion.vender'}}" aria-label="{{L 'accion.vender'}}"><i class="fa-solid fa-coins"></i></button>{{/if}}{{/if}}
+    <button type="button" data-action="borrarItem" data-tooltip="{{L 'palabra.borrar'}}" aria-label="{{L 'palabra.borrar'}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+  </span>{{/if}}
+</li>
