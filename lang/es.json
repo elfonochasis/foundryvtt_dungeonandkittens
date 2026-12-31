@@ -119,19 +119,13 @@
       "malUsado": "Rasgo en contra usado"
     },
     "piso": {
-      "ascensor": "Pisos de la torre",
-      "alturas": "Las Alturas",
-      "alturasSub": "Quién es",
-      "escuela": "La Escuela",
-      "escuelaSub": "Habilidades",
-      "biblioteca": "La Biblioteca",
-      "bibliotecaSub": "Libro de hechizos",
-      "mercado": "El Mercado",
-      "mercadoSub": "Mochila",
-      "taberna": "El Gato Humeante",
-      "tabernaSub": "Gatributo, amigos y experiencia",
-      "mazmorra": "Seis pisos bajo tierra",
-      "mazmorraSub": "Heridas y notas",
+      "ascensor": "Tramos de la hoja",
+      "alturas": "El gatito",
+      "escuela": "Habilidades",
+      "biblioteca": "Hechizos",
+      "mercado": "Mochila",
+      "taberna": "Al calor de la hoguera",
+      "mazmorra": "Heridas y notas",
       "otras": "Lo que aún no sabe"
     },
     "estado": {
@@ -157,7 +151,7 @@
       "objeto": "Objeto"
     },
     "hoja": {
-      "gatito": "Torre de la Ciudad Rascador",
+      "gatito": "Hoja del gatito",
       "extra": "Extra",
       "objeto": "Ficha"
     },
@@ -656,8 +650,8 @@
     "arte": {
       "titulo": "Ilustraciones del manual",
       "importar": "Importar desde tu PDF",
-      "ayuda": "Recorta los retratos, el logotipo y los mapas de tu propio PDF. Se guardan en tu carpeta de datos y sirven para todos tus mundos.",
-      "texto": "Elige tu PDF del manual básico de Dungeons & Kittens en inglés ({n} páginas). Los retratos, el logotipo y los mapas se recortan en este ordenador y se guardan en tu carpeta de datos. No se envían a ningún sitio.",
+      "ayuda": "Las pinturas de la hoja, los retratos, el logotipo y los mapas salen de tu propio PDF. Se guardan en tu carpeta de datos y sirven para todos tus mundos.",
+      "texto": "La hoja está pensada para verse con las pinturas del manual, que no pueden repartirse con el sistema. Elige tu PDF del manual básico en inglés ({n} páginas) y se recortan en este ordenador: tarda uno o dos minutos. No se envían a ningún sitio.",
       "archivo": "Archivo PDF",
       "abriendo": "Abriendo el manual",
       "noGuarda": "No se pudo guardar {archivo}. Comprueba que tu usuario puede subir archivos.",
@@ -665,7 +659,9 @@
       "listo": "{n} ilustraciones listas. Las demás personas las verán al recargar.",
       "portada": "Portada",
       "ciudad": "Ciudad Rascador",
-      "reino": "Reino de los Gatos"
+      "reino": "Reino de los Gatos",
+      "falta": "Traer las pinturas de tu manual",
+      "paisaje": "Cambiar la pintura de la portada"
     },
     "ajuste": {
       "reglas": "Reglas",

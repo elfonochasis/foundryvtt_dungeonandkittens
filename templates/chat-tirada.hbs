@@ -3,7 +3,7 @@
   {{#if motivo}}<p class="dk-motivo">{{motivo}}</p>{{/if}}
   <div class="dk-dados">{{#each caras}}<button type="button" class="dk-dado {{#if bien}}bien{{/if}}{{#if otra}} otra{{/if}}" data-dk="relanzar" data-dk-fijo data-i="{{i}}" data-tooltip="{{L 'tirada.pulsaDado'}}" aria-label="{{v}}">{{> dkGato}}<b>{{v}}</b></button>{{/each}}{{#each quien}}<span class="dk-dado pata bien" data-tooltip="{{this}}"><i class="fa-solid fa-paw"></i></span>{{/each}}</div>
   {{#if motivos.length}}<p class="dk-motivos">{{#each motivos}}<span class="{{#if mas}}mas{{else}}menos{{/if}}">{{#if mas}}+1{{else}}−1{{/if}} {{t}}</span>{{/each}}</p>{{/if}}
-  <p class="dk-resultado"><strong>{{exitosTexto}}</strong><b>{{rotulo}}</b></p>
+  <p class="dk-resultado"><strong>{{exitosTexto}}</strong><b>{{dkRotulo rotulo}}</b></p>
   <p class="dk-explica">{{#if final}}{{final}}{{else}}{{explica}}{{/if}}</p>
   {{#if triple}}<p class="dk-triple"><b>{{L 'tirada.triple'}}</b> {{L 'tirada.tripleTexto'}}</p>{{/if}}
   {{#if notas.length}}<ul class="dk-registro">{{#each notas}}<li>{{this}}</li>{{/each}}</ul>{{/if}}

@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Sistema de Dungeons & Kittens para Foundry VTT",
   "scripts": {
-    "dibujos": "node tools/dibujar.mjs && node tools/gatos.mjs && node tools/iconos.mjs",
+    "dibujos": "node tools/iconos.mjs",
     "packs": "node tools/compilar-packs.mjs",
     "check": "for f in dungeonandkittens.mjs $(find module contenido tools -name '*.mjs'); do node --check \"$f\" || exit 1; done && node tools/comprobar.mjs",
     "test": "node --test tests/*.test.mjs"

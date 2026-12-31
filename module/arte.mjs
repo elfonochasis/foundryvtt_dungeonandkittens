@@ -8,11 +8,11 @@ import { avisar, boton, dialogo } from "./tarjetas.mjs";
 
 export const CARPETA = "dungeonandkittens-manual";
 export const PAGINAS = 290;
-/** Nombre → [página del PDF, [x, y, ancho, alto] en fracciones de página, entero]. Con `entero` no se quita el fondo. */
+/** Nombre → [página del PDF, [x, y, ancho, alto] en fracciones de página, entero, lo que se tapa antes (el número de página)]. Con `entero` no se quita el fondo. */
 export const RETRATOS = {
   "Joven noble": [27, [.01, .5, .325, .48]], "Gatito de campo": [27, [.68, .53, .29, .44]], "Gatito mercader": [28, [.12, .62, .29, .36]], "Hijo de soldado": [28, [.46, .55, .42, .42]],
   "Miauprendiz": [29, [.12, .06, .36, .385]], "Gatito abandonado": [29, [.64, .49, .3, .48]], "Miaugo": [30, [.15, .01, .45, .42]], "Gatito ululante": [30, [.59, .52, .405, .46]],
-  "Miaulobo": [31, [0, 0, .38, .44]], "Miaumia": [31, [.61, .57, .385, .39]], "Gastaña": [32, [.22, .02, .54, .48]], "Gatito del futuro": [4, [.25, .57, .24, .37], true],
+  "Miaulobo": [31, [0, 0, .38, .44], false, [.043, .045, .033, .029]], "Miaumia": [31, [.61, .57, .385, .39]], "Gastaña": [32, [.22, .02, .54, .48]], "Gatito del futuro": [4, [.25, .57, .24, .37], true],
   "Cachorro": [34, [.05, .565, .3, .4]], "Gorrioncillo": [34, [.58, .05, .42, .5]], "Mapache": [35, [.13, .62, .34, .36]], "Osezno": [35, [.48, .01, .49, .48]], "Pez gatito": [36, [.02, .53, .38, .455]], "Ericito": [36, [.63, .01, .37, .4]],
   "Bibi": [284, [.452, .12, .167, .15], true], "Grizzle": [285, [.452, .12, .167, .15], true], "Caramel": [286, [.452, .12, .167, .15], true], "Misty": [287, [.452, .12, .167, .15], true], "Blunk": [288, [.452, .12, .167, .15], true],
   "Furnace": [64, [.5, .59, .245, .38]], "Licorishi, de la Guardia Real": [89, [.51, .01, .4, .42]], "Lamia, la bibliotecaria": [90, [.055, .54, .425, .425], true], "Taro, de la juguetería Bobbins": [90, [.535, .03, .365, .46], true],
@@ -26,7 +26,15 @@ export const RETRATOS = {
   "Señor Mooner": [212, [.68, .54, .28, .44]], "Señora Lewey": [212, [.46, .62, .245, .355]], "Grenada": [214, [.01, .43, .2, .53], true], "Wellington": [214, [.19, .46, .36, .5], true], "Galiena": [213, [.2, .33, .62, .48], true],
   "Snorter, Snorfer y Snorfy": [219, [.035, .045, .935, .39], true], "Barnaby": [231, [.47, .28, .47, .37]], "Vinny, Ruddy y la banda de Wolfrik": [231, [.49, .015, .47, .335], true], "Wolfrik": [231, [.04, .47, .48, .5]]
 };
-const FONDOS = { logo: [2, [.3, .105, .385, .135], "logo"], portada: [1, [0, 0, 1, 1]], ciudad: [86, [0, 0, 1, 1]], reino: [105, [0, 0, 1, 1]], hoguera: [4, [0, 0, 1, 1]] };
+const FONDOS = {
+  // Pinturas a página completa: los tramos del camino.
+  arbol: [45, [0, 0, 1, 1]], bosque: [4, [0, 0, 1, 1]], prado: [67, [0, 0, 1, 1]], desguace: [37, [0, 0, 1, 1]], charca: [207, [0, 0, 1, 1]], hoguera: [56, [0, 0, 1, 1]], nido: [191, [0, 0, 1, 1]], cueva: [33, [0, 0, 1, 1]], gentio: [5, [.05, .075, .9, .87]],
+  desfile: [26, [0, .752, 1, .243], "papel"], orla: [13, [0, 0, 1, 1], "orla"],
+  logo: [2, [.3, .105, .385, .135], "logo"], portada: [1, [0, 0, 1, 1]], ciudad: [86, [0, 0, 1, 1]], reino: [105, [0, 0, 1, 1]] };
+/** Se sube cuando hacen falta recortes nuevos: quien importó antes tiene que repetir. */
+export const VERSION_ARTE = 2;
+/** Pinturas entre las que se elige la portada de cada hoja. */
+export const PAISAJES = ["arbol", "prado", "bosque", "desguace", "nido", "cueva"];
 /** Extras que comparten dibujo. */
 const MISMO = { "Capitán Blueclaw": "Marinero o pirata", "Guardia real": "Licorishi, de la Guardia Real", "Sargento Sikkli": "Licorishi, de la Guardia Real" };
 
@@ -41,8 +49,9 @@ function trozo(pagina, [x, y, w, h]) {
   return c;
 }
 /** El retrato entero, sin papel (ni cenefa ocre, en las páginas de infancias), y la cara dentro de un círculo para el token. */
-function retratar(pagina, zona, entero, greca) {
+function retratar(pagina, zona, entero, tapa, greca) {
   let c = trozo(pagina, zona), q;
+  if (tapa) { const g = c.getContext("2d"); g.fillStyle = "#fdf7e5"; g.fillRect(tapa[0] * pagina.width, tapa[1] * pagina.height, tapa[2] * pagina.width, tapa[3] * pagina.height); }
   if (entero) { const lado = Math.min(c.width, c.height); q = { x: (c.width - lado) / 2, y: 0, lado }; }
   else {
     const g = c.getContext("2d"), img = g.getImageData(0, 0, c.width, c.height), caja = silueta(img, { greca });
@@ -65,8 +74,8 @@ export async function extraer(archivo, alHallar) {
     const pdf = await tarea.promise;
     if (pdf.numPages !== PAGINAS) return null;
     const l = [
-      ...Object.entries(FONDOS).map(([n, [p, z, t]]) => [p, n, async pag => { const c = trozo(pag, z); if (t !== "logo") return [await webp(c, n, 0.85)]; const g = c.getContext("2d"), i = g.getImageData(0, 0, c.width, c.height); quitarPapel(i); g.putImageData(i, 0, 0); return [await webp(c, n)]; }]),
-      ...Object.entries(RETRATOS).map(([n, [p, z, e]]) => [p, n, async pag => { const [c, t] = retratar(pag, z, e, p >= 27 && p <= 36 ? [214, 155, 104] : null); return [await webp(c, slug(n)), await webp(t, `${slug(n)}-cara`)]; }])
+      ...Object.entries(FONDOS).map(([n, [p, z, t]]) => [p, n, async pag => { const c = trozo(pag, z); if (!t) return [await webp(c, n, 0.85)]; const g = c.getContext("2d"), i = g.getImageData(0, 0, c.width, c.height); (t === "orla" ? soloOrla : quitarPapel)(i); g.putImageData(i, 0, 0); return [await webp(c, n)]; }]),
+      ...Object.entries(RETRATOS).map(([n, [p, z, e, tapa]]) => [p, n, async pag => { const [c, t] = retratar(pag, z, e, tapa, p >= 27 && p <= 36 ? [214, 155, 104] : null); return [await webp(c, slug(n)), await webp(t, `${slug(n)}-cara`)]; }])
     ].sort((a, b) => a[0] - b[0]);
     let n = 0, num = 0, hoja = null;
     for (const [p, nombre, sacar] of l) {
@@ -84,9 +93,20 @@ export async function extraer(archivo, alHallar) {
 /** El logotipo va sobre papel liso: basta con hacer transparente lo claro. */
 function quitarPapel({ data: d }) { for (let i = 0; i < d.length; i += 4) { const m = Math.min(d[i], d[i + 1], d[i + 2]); if (m > 185) d[i + 3] = Math.max(0, Math.round(255 - (m - 185) * 8)); } }
 
+/** La cenefa de la hoja oficial: su tinta ocre, sin papel ni nada de lo que hay dentro. */
+function soloOrla({ data: d, width: w, height: h }) {
+  const m = Math.round(w * 0.087), e = Math.round(w * 0.108);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, esquina = (x < e || x > w - e) && (y < e || y > h - e), dentro = !esquina && x > m && x < w - m && y > m && y < h - m;
+    const lejos = Math.hypot(d[i] - 252, d[i + 1] - 247, d[i + 2] - 229);
+    d[i + 3] = dentro ? 0 : Math.round(Math.max(0, Math.min(1, (lejos - 18) / 95)) * 255); d[i] = 203; d[i + 1] = 152; d[i + 2] = 103;
+  }
+}
 const hay = () => !!game.settings.get(ID, "arte")?.listo;
+/** ¿Están también las pinturas de fondo? */
+export const hayPaisajes = () => hay() && (game.settings.get(ID, "arte").version ?? 1) >= VERSION_ARTE;
 export const rutaArte = n => `${CARPETA}/${n}.webp`;
-const generica = img => !img || img.startsWith(`${RUTA}/assets/`) || img.startsWith("icons/svg/");
+export const generica = img => !img || img.startsWith(`${RUTA}/assets/`) || img.startsWith("icons/svg/");
 /** Retrato del manual que corresponde a un nombre de extra o de infancia. */
 export function retratoDe(nombre) { const n = MISMO[nombre] ?? nombre; return hay() && RETRATOS[n] ? { img: rutaArte(slug(n)), cara: rutaArte(`${slug(n)}-cara`) } : null; }
 function cambiosDe(a) {
@@ -99,14 +119,33 @@ export function alImportarActor(a) { const c = cambiosDe(a); if (c) a.updateSour
 export function aplicarArte() {
   if (!hay()) return;
   document.documentElement.style.setProperty("--dk-logo", `url("${foundry.utils.getRoute(rutaArte("logo"))}")`);
-  document.body.classList.add("dk-con-arte");
+  if (hayPaisajes()) {
+    document.body.classList.add("dk-con-arte");
+    for (const n of [...PAISAJES, "charca", "hoguera", "gentio", "desfile", "orla"]) document.documentElement.style.setProperty(`--dk-p-${n}`, `url("${foundry.utils.getRoute(rutaArte(n))}")`);
+  }
   for (const p of ["extras", "gatitos", "infancias"]) for (const e of game.packs.get(`${ID}.${p}`)?.index ?? []) e.img = retratoDe(e.name)?.cara ?? e.img;
 }
 /** En un mundo nuevo se aprovecha lo que ya se importó en otro. */
 export async function buscarArte() {
-  if (game.user !== game.users.activeGM || hay()) return;
+  if (game.user !== game.users.activeGM) return;
+  await estrenarIconos();
+  if (hayPaisajes()) return;
   const b = await Archivos().browse("data", CARPETA).catch(() => null);
-  if (b?.files.some(f => f.endsWith("/logo.webp"))) await game.settings.set(ID, "arte", { listo: true });
+  if (b?.files.some(f => f.endsWith("/orla.webp"))) return game.settings.set(ID, "arte", { listo: true, version: VERSION_ARTE });
+  // La primera vez se ofrece; después queda el botón de la hoja y el de los ajustes.
+  if (game.settings.get(ID, "arteOfrecido") >= VERSION_ARTE) return;
+  await game.settings.set(ID, "arteOfrecido", VERSION_ARTE); importarArte();
+}
+/** La 1.0.1 traía otros dibujos de las infancias: quien los tenga pasa a los iconos nuevos. */
+export async function estrenarIconos() {
+  const nuevo = s => (s?.includes(`${RUTA}/assets/gatos/`) ? s.replace("/gatos/", "/iconos/infancia-").replace("-cara.svg", ".svg") : null);
+  for (const a of game.actors) {
+    const c = {}, i = nuevo(a.img), t = nuevo(a.prototypeToken?.texture?.src); if (i) c.img = i; if (t) c["prototypeToken.texture.src"] = t;
+    if (Object.keys(c).length) await a.update(c);
+    const l = a.items.filter(x => nuevo(x.img)).map(x => ({ _id: x.id, img: nuevo(x.img) })); if (l.length) await a.updateEmbeddedDocuments("Item", l);
+  }
+  for (const e of game.scenes) { const l = e.tokens.filter(t => nuevo(t.texture?.src)).map(t => ({ _id: t.id, "texture.src": nuevo(t.texture.src) })); if (l.length) await e.updateEmbeddedDocuments("Token", l); }
+  for (const i of game.items) if (nuevo(i.img)) await i.update({ img: nuevo(i.img) });
 }
 export async function importarArte() {
   const archivo = await dialogo(L("arte.titulo"), `<p>${L("arte.texto", { n: PAGINAS })}</p><label class="dk-campo"><span>${L("arte.archivo")}</span><input type="file" name="pdf" accept="application/pdf"></label>`,
@@ -120,7 +159,7 @@ export async function importarArte() {
       aviso.update({ pct, message: nombre });
     });
     if (n === null) return avisar(L("arte.noEs", { archivo: archivo.name, n: PAGINAS }));
-    await game.settings.set(ID, "arte", { listo: true });
+    await game.settings.set(ID, "arte", { listo: true, version: VERSION_ARTE });
     aplicarArte();
     for (const a of game.actors) { const c = cambiosDe(a); if (c) await a.update(c); }
     await crearMapas();
@@ -130,6 +169,7 @@ export async function importarArte() {
 }
 /** Escenas con la portada y los dos mapas del manual (85 y 104). */
 async function crearMapas() {
+  for (const a of foundry.applications.instances.values()) if (a.element?.classList.contains("dk-ventana")) a.render();
   const l = [["portada", "arte.portada"], ["ciudad", "arte.ciudad"], ["reino", "arte.reino"]].filter(([n]) => !game.scenes.some(s => s.getFlag(ID, "mapa") === n));
   for (const [n, k] of l) {
     const src = rutaArte(n), d = { name: L(k), width: 1500, height: 1500, padding: 0, grid: { type: 0 }, tokenVision: false, flags: { [ID]: { mapa: n } } };

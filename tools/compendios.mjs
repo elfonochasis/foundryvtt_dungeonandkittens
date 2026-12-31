@@ -15,7 +15,7 @@ const id = s => createHash("sha256").update(s).digest("base64").replace(/[^A-Za-
 const doc = (col, d, clave) => { const _id = id(`${col}:${clave}`); return { _id, _key: `!${col}!${_id}`, flags: {}, ownership: { default: 0 }, _stats: { coreVersion: "13.351", systemId: "dungeonandkittens" }, ...d }; };
 const carpetas = (tipo, o, pack) => Object.entries(o).map(([k, name], i) => doc("folders", { name, type: tipo, sorting: "m", sort: (i + 1) * 100, color: null, folder: null, description: "" }, `${pack}:${k}`));
 const p = t => (t ? `<p>${t}</p>` : "");
-const inf = ([name, original, categoria, pagina, texto, g, go, gt, objetos, x = {}]) => ({ name, type: "infancia", img: `${R}/gatos/${slug(name)}-cara.svg`, system: { original, categoria, pagina, descripcion: p(texto), gatributo: { nombre: g, original: go, texto: p(gt) }, objetos: objetos.map(([nombre, original, arma]) => ({ nombre, original, arma: !!arma })), moneda: !!x.moneda, huecos: x.huecos ?? 0, hechizos: x.hechizos ?? 0, aElegir: x.aElegir ?? 0 } });
+const inf = ([name, original, categoria, pagina, texto, g, go, gt, objetos, x = {}]) => ({ name, type: "infancia", img: `${R}/iconos/infancia-${slug(name)}.svg`, system: { original, categoria, pagina, descripcion: p(texto), gatributo: { nombre: g, original: go, texto: p(gt) }, objetos: objetos.map(([nombre, original, arma]) => ({ nombre, original, arma: !!arma })), moneda: !!x.moneda, huecos: x.huecos ?? 0, hechizos: x.hechizos ?? 0, aElegir: x.aElegir ?? 0 } });
 const hec = ([name, original, senda, nivel, duracion, texto, efecto = ""]) => ({ name, type: "hechizo", img: `${R}/iconos/hechizo-${slug(name)}.svg`, system: { original, senda, nivel, duracion, efecto, pagina: { fuerte: 39, listo: 40, mono: 41 }[SENDAS[senda]], descripcion: p(texto) } });
 const limpio = n => n.replace(/^\*/, "");
 const obj = (nombre, pagina, original = "", de = "") => ({ name: limpio(nombre), type: "objeto", img: `${R}/iconos/objeto-${ICONO_OBJETO(limpio(nombre))}.svg`, system: { purrecioso: true, arma: nombre.startsWith("*"), pagina, original, descripcion: de ? p(de) : "" } });
@@ -29,10 +29,10 @@ function extra([name, original, pagina, descripcion, fuerte, listo, mono, corazo
     system: { original, pagina, descripcion, bando, atributos: { fuerte, listo, mono }, corazon: { value: corazon, tope: corazon === fuerte + listo ? null : corazon, extra: 0 }, habilidades: habs.split(" ").filter(Boolean) } }, `extra:${name}`);
 }
 function pregenerado(g, i) {
-  const f = INFANCIAS.find(x => x[0] === g.infancia), [fuerte, listo, mono] = g.atributos, img = `${R}/gatos/${slug(g.infancia)}.svg`;
+  const f = INFANCIAS.find(x => x[0] === g.infancia), [fuerte, listo, mono] = g.atributos, img = `${R}/iconos/infancia-${slug(g.infancia)}.svg`;
   const petate = Object.entries(T.petate).filter(([k]) => k !== "titulo").map(([, name]) => ({ name, type: "objeto", img: `${R}/iconos/objeto.svg`, system: { purrecioso: false, pagina: 23 } }));
   return doc("actors", { name: g.nombre, type: "gatito", img, folder: null, sort: (i + 1) * 100, effects: [], items: dentro([inf(f), ...g.hechizos.map(unHechizo), ...g.objetos.map(([n, o]) => obj(n, f[3], o)), ...petate], `gatito:${g.nombre}`),
-    prototypeToken: { name: g.nombre, actorLink: true, disposition: 1, texture: { src: img.replace(".svg", "-cara.svg") }, bar1: { attribute: "corazon" }, bar2: { attribute: "amiaustad" }, displayBars: 20, displayName: 30 },
+    prototypeToken: { name: g.nombre, actorLink: true, disposition: 1, texture: { src: img.replace(".svg", ".svg") }, bar1: { attribute: "corazon" }, bar2: { attribute: "amiaustad" }, displayBars: 20, displayName: 30 },
     system: { creado: true, rasgo: g.rasgo, atributos: { fuerte, listo, mono }, corazon: { value: fuerte + listo, tope: null, extra: 0 }, amiaustad: { value: mono }, habilidades: g.habilidades } }, `gatito:${g.nombre}`);
 }
 function tabla([grupo, nombre, original, pagina, dado, filas], i) {

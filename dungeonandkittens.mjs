@@ -5,7 +5,7 @@ import { atender, avisar, prepararMensaje } from "./module/tarjetas.mjs";
 import { atacar, defenderse, tirar } from "./module/tirada.mjs";
 import { lanzar } from "./module/miaugia.mjs";
 import { DKCombat, alAcabar, alCambiarTurno, vestirRastreador } from "./module/rina.mjs";
-import { HojaExtra, HojaGatito, HojaObjeto, consejo } from "./module/hojas.mjs";
+import { HojaExtra, HojaGatito, HojaObjeto, consejo, rotulo } from "./module/hojas.mjs";
 import { abrirPanel, pedirTirada, refrescarPanel } from "./module/mesa.mjs";
 import { crear } from "./module/creacion.mjs";
 import { MenuArte, alImportarActor, aplicarArte, buscarArte } from "./module/arte.mjs";
@@ -37,6 +37,7 @@ Hooks.once("init", () => {
   ajuste("world", "costeHueco", String, "4", { choices: { 4: "DK.ajuste.costeHueco4", 5: "DK.ajuste.costeHueco5" } });
   ajuste("world", "relanzarVarios", Boolean, false);
   ajuste("world", "arte", Object, {}, { config: false, onChange: aplicarArte });
+  ajuste("world", "arteOfrecido", Number, 0, { config: false });
   ajuste("client", "avisoTurno", Boolean, true);
   ajuste("client", "ultima", Object, {}, { config: false });
   game.settings.registerMenu(ID, "menuArte", { name: "DK.arte.titulo", label: "DK.arte.importar", hint: "DK.arte.ayuda", icon: "fa-solid fa-image", type: MenuArte, restricted: true });
@@ -45,6 +46,7 @@ Hooks.once("init", () => {
   game.keybindings.register(ID, "panel", { name: "DK.tecla.panel", editable: [{ key: "KeyN", modifiers: ["Shift"] }], restricted: true, onDown: () => { abrirPanel(); return true; } });
 
   Handlebars.registerHelper("L", (k, o) => L(k, Object.keys(o.hash).length ? o.hash : undefined));
+  Handlebars.registerHelper("dkRotulo", rotulo);
   Handlebars.registerHelper("dkLista", (...x) => x.slice(0, -1));
   Handlebars.registerHelper("dkConsejo", i => consejo(i));
   return foundry.applications.handlebars.loadTemplates({ dkGato: `${RUTA}/templates/parte-gato.hbs`, dkObjeto: `${RUTA}/templates/parte-objeto.hbs` });

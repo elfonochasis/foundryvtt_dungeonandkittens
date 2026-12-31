@@ -22,12 +22,15 @@ Cada commit en `main` publica una versión nueva y Foundry avisa de la actualiza
 
 ## La hoja
 
-Es la torre de la Ciudad Rascador vista en corte. Se baja piso a piso con scroll o con el ascensor: Las Alturas, La Escuela, La Biblioteca, El Mercado, El Gato Humeante y los seis pisos bajo tierra. El diseño está explicado en [`DESIGN.md`](DESIGN.md).
+Es un camino que baja por las pinturas del manual: la casa del árbol, la charca de los hechizos, la mochila y la hoguera, con los datos en papel rasgado entre una y otra. La letra, las cabezas de gato y la mochila siguen la hoja oficial. El diseño está explicado en [`DESIGN.md`](DESIGN.md).
 
-- **Clic** en la cabeza de un atributo o en una habilidad para tirar. **Mayús+clic** tira sin diálogo.
-- Los puntos de Corazón son farolillos y la Amiaustad, huellas. Se corrigen con un clic.
+> **Importa las ilustraciones.** El sistema no puede repartir el arte del libro. La primera vez que entra quien dirige, se ofrece a sacarlo de su PDF, en su ordenador. Sin él la hoja funciona igual, sobre color liso, que es como sale en estas capturas.
+
+- **Clic** en una cabeza o en una habilidad para tirar. **Mayús+clic** tira sin diálogo.
+- El Corazón y la Amiaustad se corrigen pulsando los corazones y las huellas pequeños.
 - Una vela por hechizo: encendida, está listo; apagada, ya se ha usado hoy.
 - **Arrastra** atributos, habilidades y hechizos a la barra de macros.
+- En el modo de edición se cambia la pintura de la portada.
 
 ## Crear un gatito
 
@@ -57,7 +60,9 @@ Las 18 infancias, atributos, habilidades, hechizos y rasgo en una sola ventana q
 
 ## Ilustraciones de tu manual
 
-El sistema trae dibujos propios y no reparte los del libro. Si tienes el PDF, en **Configurar ajustes → Dungeons & Kittens** se importan 75 ilustraciones en tu ordenador, y pasan a las hojas y a los tokens. El PDF no sale de tu equipo.
+Con el PDF del manual básico en inglés se importan 85 piezas: las pinturas de la hoja, los retratos de las infancias y los extras, la orla, el logotipo y los mapas. Se ofrece al entrar por primera vez, y también está en la portada de la hoja y en **Configurar ajustes → Dungeons & Kittens**. Ocupan unos 9 MB y el PDF no sale de tu equipo.
+
+Si importaste con la versión 1.0, repítelo: las pinturas de fondo son nuevas.
 
 ## Dudas del manual
 
@@ -90,7 +95,7 @@ La documentación completa está en [`docs/wiki`](docs/wiki/Home.md).
 npm install
 npm run check     # textos, iconos, acciones y datos que se citan
 npm test          # reglas, contenido y una partida simulada
-npm run dibujos   # escenario, gatitos e iconos
+npm run dibujos   # iconos
 npm run packs     # compila los compendios
 ```
 

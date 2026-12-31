@@ -1,31 +1,40 @@
 # Diseño
 
-**Escena.** La Ciudad Rascador (pág. 85) partida por la mitad, al anochecer. La hoja no es un documento: es la torre. Arriba el tejado y el cielo; abajo, los calabozos.
+**Escena.** Un gatito desterrado baja por el Reino de los Gatos, de la casa del árbol a la hoguera. La hoja es ese camino.
 
-**Eje.** Vertical. Cada piso es un color, un friso y un oficio. El ascensor de la izquierda es el índice, y su cabina marca por dónde vas.
+**Regla de oro.** La gráfica sale del manual: sus pinturas, su letra, su orla y las formas de su hoja oficial. No se dibujan sustitutos.
 
-**Datos que son cosas**
+**Eje.** Descenso. Se alternan pintura a sangre y papel rasgado, para que haya un respiro entre dos escenas.
 
-| Dato | Se ve como |
+| Tramo | Pintura (página del PDF) |
 |---|---|
-| Atributos | Rascadores: la altura es el valor, y la cabeza del gato, el botón de tirar |
-| Corazón | Farolillos de una cuerda: se apagan |
-| Amiaustad | Huellas doradas |
-| Hechizo listo | Vela encendida |
-| Mochila | Bolsillos; los vacíos se ven vacíos |
+| Portada | Casa del árbol (45); o prado (67), bosque (4), desguace (37), nido (191) y cueva (33) |
+| Atributos y habilidades | Papel |
+| Hechizos | Charca (207) |
+| Mochila | Papel, con el desfile de infancias al pie (26) |
+| Gatributo, rasgo, experiencia | Hoguera (56) |
+| Heridas y notas | Negro, como las páginas de Crimsonfief |
 
-Todos llevan la cifra al lado.
+El libro de la Narradora lleva el gentío (5); la creación, el prado; objetos e infancias, página de color con la orla (13).
 
-**Desproporción.** El nombre y la figura mandan en la portada. El nombre se encoge hasta caber y nunca se corta.
+**El arte no se reparte.** `module/arte.mjs` lo recorta del PDF de cada uno. Sin él queda la versión sobria: color liso, papel y letra. Ninguna captura publicada lleva arte del manual.
 
-**Color.** Tinta `#1d1426`, papel `#fdf3dd`, oro `#f6c453`. Fuerte es rojo; Listo, azul; Mono, verde, en toda la interfaz. El dorado significa «actúa aquí». Los pisos: verde azulado, morado, naranja, granate y azul noche.
+**Datos que se ven.** La cabeza de cada atributo crece con su valor. Los corazones y las huellas se vacían. La vela del hechizo se apaga. Siempre con la cifra al lado.
 
-**Tipografía.** Grenze Gotisch para nombres y pisos, Caprasimo para rótulos y cifras, Alegreya para leer. Mínimo, 12 px.
+**Color.** Tinta `#221d1c`, papel `#fffdf8`, crema `#fdf7e4`, línea ocre `#cb9867`. Fuerte es rojo; Listo, azul; Mono, verde. El botón rojo significa «actúa aquí».
 
-**Trazo.** Contorno de tinta de 3 px, color plano y esquinas algo torcidas. Sin degradados ni resplandor, salvo los farolillos encendidos. Papel recortado con `clip-path`.
+**Tipografía.** Pirata One engordada para los títulos, con las íes con orejas de gato (`dkRotulo`); IM Fell DW Pica para los rótulos; EB Garamond para leer. Las cifras góticas son de New Rocker, porque el cero de Pirata One parece un ocho. Mínimo, 14 px.
 
-**Otras ventanas.** Son rincones del mismo sitio: el libro de la Narradora está en la biblioteca, la creación en el tejado, y cada tipo de objeto tiene el color de su piso.
+**Bordes.** Línea ocre a mano, como los recuadros de la hoja oficial. Papel recortado con `clip-path`.
 
-**Técnica.** El reinicio de estilos usa `:where()`, sin peso, para que cualquier componente lo pise. La hoja se adapta por `@container`, no por el tamaño de la pantalla.
+**Texto sobre pintura.** Título blanco con velo oscuro arriba; rótulos con filete oscuro por detrás; lo que se lee seguido, siempre sobre papel.
 
-**No hacer.** Pestañas, filas de cajas iguales, texturas en mosaico, emojis ni arte generado con IA. Tampoco subir capturas con ilustraciones del manual.
+**Técnica.** Reinicio con `:where()`, sin peso. La hoja se adapta por `@container`. Las pinturas llegan como variables `--dk-p-*`.
+
+**Descartado**
+
+| Qué | Por qué |
+|---|---|
+| Torre en corte, con ladrillos, toldos y gatos dibujados por código (1.0) | Parecía un juguete plano: no tenía nada de la pintura del manual |
+| Página iluminada con orla en toda la hoja | Buena, pero se eligió el camino; la orla quedó para los objetos |
+| Todo a oscuras con la hoguera | Se quedó en un tramo |

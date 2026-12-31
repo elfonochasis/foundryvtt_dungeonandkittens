@@ -2,8 +2,8 @@
   "id": "dungeonandkittens",
   "title": "Dungeons & Kittens",
   "type": "system",
-  "description": "Sistema no oficial de Dungeons & Kittens, el juego de aventuras de gatitos desterrados de EDGE Studio: creación guiada con las 18 infancias, tiradas con dados repetidos y Amiaustad, miaugia con accidentes, riñas de colmillos y de garras, 74 extras, las tablas del manual y el libro de la Narradora. La hoja es la torre de la Ciudad Rascador vista en corte. Hace falta el manual.",
-  "version": "1.0.0",
+  "description": "Sistema no oficial de Dungeons & Kittens, el juego de aventuras de gatitos desterrados de EDGE Studio: creación guiada con las 18 infancias, tiradas con dados repetidos y Amiaustad, miaugia con accidentes, riñas de colmillos y de garras, 74 extras, las tablas del manual y el libro de la Narradora. La hoja recorre las pinturas del manual, que cada uno importa de su propio PDF. Hace falta el manual.",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "elfonochasis",

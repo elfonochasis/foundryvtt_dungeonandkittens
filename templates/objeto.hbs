@@ -1,7 +1,7 @@
 <div class="dk-ficha {{doc.type}} {{atributo}}">
   <header>
     <div class="dk-figura"><img src="{{figura}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}></div>
-    <div><p class="dk-tipo">{{tipo}}</p>{{#if editando}}<input type="text" name="name" value="{{source.name}}" aria-label="{{L 'palabra.nombre'}}">{{else}}<h1>{{doc.name}}</h1>{{/if}}<p class="dk-pie">{{pie}}</p>
+    <div><p class="dk-tipo">{{tipo}}</p>{{#if editando}}<input type="text" name="name" value="{{source.name}}" aria-label="{{L 'palabra.nombre'}}">{{else}}<h1>{{dkRotulo doc.name}}</h1>{{/if}}<p class="dk-pie">{{pie}}</p>
       <p class="dk-enlaces">{{#if editable}}<button type="button" data-action="modo"><i class="fa-solid {{#if editando}}fa-check{{else}}fa-pencil{{/if}}"></i>{{#if editando}}{{L 'palabra.hecho'}}{{else}}{{L 'palabra.editar'}}{{/if}}</button>{{/if}}<button type="button" data-action="contar"><i class="fa-solid fa-comment"></i>{{L 'accion.contar'}}</button></p></div>
   </header>
   <div class="dk-papel">

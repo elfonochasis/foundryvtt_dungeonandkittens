@@ -2,7 +2,8 @@
 export const ID = "dungeonandkittens";
 export const RUTA = `systems/${ID}`;
 export const icono = n => `${RUTA}/assets/iconos/${n}.svg`;
-export const gato = (n, cara = false) => `${RUTA}/assets/gatos/${n}${cara ? "-cara" : ""}.svg`;
+/** Icono de una infancia, para quien no ha importado las ilustraciones. */
+export const gato = n => icono(`infancia-${n}`);
 /** Texto de lang/es.json, con datos si hacen falta. */
 export const L = (k, d) => (d ? game.i18n.format(`DK.${k}`, d) : game.i18n.localize(`DK.${k}`));
 /** Singular o plural: usa `clave.uno` o `clave.varios`. */

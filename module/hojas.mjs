@@ -1,5 +1,5 @@
 import { ATRIBUTOS, HABILIDADES, HERIDAS, ID, L, RUTA, SENDAS, SUGERIDO, cuantos } from "./config.mjs";
-import { retratoDe, slug } from "./arte.mjs";
+import { PAISAJES, generica, hayPaisajes, importarArte, retratoDe, slug } from "./arte.mjs";
 import { ponerInfancia, crear, objetoVacio } from "./creacion.mjs";
 import { lanzar } from "./miaugia.mjs";
 import { abrazar, cuidar, lio, mejorar, pasar, vender } from "./mesa.mjs";
@@ -12,7 +12,7 @@ const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
 const enriquecer = (t, doc) => foundry.applications.ux.TextEditor.implementation.enrichHTML(t ?? "", { relativeTo: doc, secrets: doc.isOwner });
 const itemDe = (h, el) => h.document.items.get(el.closest("[data-item-id]")?.dataset.itemId);
 const suave = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
-const PISOS = [["alturas", "fa-crown"], ["escuela", "fa-graduation-cap"], ["biblioteca", "fa-book-open"], ["mercado", "fa-bag-shopping"], ["taberna", "fa-mug-hot"], ["mazmorra", "fa-dungeon"]];
+const PISOS = [["alturas", "fa-cat"], ["escuela", "fa-dice"], ["biblioteca", "fa-wand-magic-sparkles"], ["mercado", "fa-bag-shopping"], ["taberna", "fa-fire"], ["mazmorra", "fa-feather"]];
 
 const Comun = Base => class extends HandlebarsApplicationMixin(Base) {
   static DEFAULT_OPTIONS = {
@@ -30,7 +30,9 @@ const Comun = Base => class extends HandlebarsApplicationMixin(Base) {
   }
 };
 
-/* ---------- Gatitos: la torre de la Ciudad Rascador, piso a piso ---------- */
+/** Rótulo como los del manual: las íes llevan orejas de gato en vez de punto. */
+export function rotulo(t) { const s = foundry.utils.escapeHTML?.(String(t ?? "")) ?? esc(t); return new Handlebars.SafeString(`<span class="dk-oculto">${s}</span><span aria-hidden="true">${s.replace(/i(?![a-z]*;)/g, '<i class="dk-i">ı</i>')}</span>`); }
+/* ---------- Gatitos: el camino, tramo a tramo ---------- */
 class HojaPersonaje extends Comun(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["dk-personaje"], position: { width: 900, height: 860 },
@@ -55,9 +57,13 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
       nuevo(_e, el) { const t = el.dataset.tipo; this.document.createEmbeddedDocuments("Item", [t === "hechizo" ? { name: L("palabra.hechizoNuevo"), type: "hechizo" } : t === "comun" ? { name: L("palabra.objetoNuevo"), type: "objeto", system: { purrecioso: false } } : objetoVacio(L("palabra.objetoNuevo"))]).then(l => l?.[0]?.sheet.render({ force: true })); },
       compendio(_e, el) { game.packs.get(`${ID}.${el.dataset.pack}`)?.render({ force: true }); },
       quitarHerida(_e, el) { quitarHerida(this.document, el.dataset.id); },
+      importar() { importarArte(); },
+      paisaje() { const l = PAISAJES, v = this.document.getFlag(ID, "paisaje") ?? this.paisaje; this.document.setFlag(ID, "paisaje", l[(l.indexOf(v) + 1) % l.length]); },
       fuera() { this.document.update({ "system.fuera": !this.document.system.fuera }); }
     }
   };
+  /** Portada propuesta; cada hoja puede llevar otra (botón del modo de edición). */
+  get paisaje() { const a = this.document; return a.esGatito ? "arbol" : { rivales: "nido", amigos: "prado" }[a.system.bando] ?? "desguace"; }
   static PARTS = { torre: { template: `${RUTA}/templates/gatito.hbs`, scrollable: [".dk-torre"] } };
   async _prepareContext(o) {
     const c = await super._prepareContext(o), a = this.document, s = a.system, g = a.esGatito, combate = rina(), mio = combate?.combatants.find(x => x.actor?.uuid === a.uuid);
@@ -65,7 +71,8 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
     const obj = i => ({ i, id: i.id, nombre: i.name, img: i.img, s: i.system, pie: pieDe(i) });
     const purr = a.purreciosos, enHueco = purr.filter(i => !i.system.libre), habs = HABILIDADES.map(k => ({ k, nombre: L(`hab.${k}`), texto: L(`habTexto.${k}`), sabe: a.sabe(k), atributo: SUGERIDO[k] })).sort((x, y) => x.nombre.localeCompare(y.nombre, "es"));
     return Object.assign(c, {
-      a, g, completo: nivelReglas() >= 4, infancia: a.infancia, inf: a.infancia?.system, propia: retratoDe(a.infancia?.name ?? ""), pisos: PISOS.filter(([k]) => g || k !== "taberna").map(([k, icono]) => ({ k, icono, nombre: L(`piso.${k}`), sub: L(`piso.${k}Sub`) })),
+      a, g, completo: nivelReglas() >= 4, infancia: a.infancia, inf: a.infancia?.system, propia: retratoDe(a.infancia?.name ?? ""), pisos: PISOS.filter(([k]) => g || k !== "taberna").map(([k, icono]) => ({ k, icono, nombre: L(`piso.${k}`) })),
+      paisaje: a.getFlag(ID, "paisaje") ?? this.paisaje, conArte: hayPaisajes(), pideArte: game.user.isGM && !hayPaisajes(), conFigura: !generica(a.img),
       nueva: g && !s.creado && !a.infancia,
       atributos: ATRIBUTOS.map(k => ({ k, v: s.atributos[k], base: a._source.system.atributos[k], nombre: L(`atr.${k}`), texto: L(`atrTexto.${k}`), alto: Math.min(6, s.atributos[k]) })),
       corazones: puntos("corazon", s.corazon), patitas: g ? puntos("amiaustad", s.amiaustad) : [], corazonTexto: L("palabra.de", { v: s.corazon.value, max: s.corazon.max }), amiaustadTexto: g ? L("palabra.de", { v: s.amiaustad.value, max: s.amiaustad.max }) : "",
@@ -86,9 +93,9 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
     el.classList.toggle("dk-editando", c.editando);
     if (torre && this._torre !== torre) {
       this._torre = torre;
-      const cabina = el.querySelector(".dk-cabina"), pisos = [...torre.querySelectorAll("[data-piso]")], botones = [...el.querySelectorAll(".dk-ascensor [data-a]")];
-      // El ascensor de la torre baja con la hoja y marca el piso.
-      const mover = () => { const t = torre.scrollTop, k = t / Math.max(1, torre.scrollHeight - torre.clientHeight); cabina?.style.setProperty("--k", k.toFixed(3)); const p = pisos.filter(p => p.offsetTop <= t + torre.clientHeight * 0.35).at(-1) ?? pisos[0]; for (const b of botones) b.toggleAttribute("aria-current", b.dataset.a === (k > 0.985 ? pisos.at(-1) : p)?.dataset.piso); };
+      const pisos = [...torre.querySelectorAll("[data-piso]")], botones = [...el.querySelectorAll(".dk-indice [data-a]")];
+      // El índice marca por qué tramo se va.
+      const mover = () => { const t = torre.scrollTop, k = t / Math.max(1, torre.scrollHeight - torre.clientHeight); const p = pisos.filter(p => p.offsetTop <= t + torre.clientHeight * 0.35).at(-1) ?? pisos[0]; for (const b of botones) b.toggleAttribute("aria-current", b.dataset.a === (k > 0.985 ? pisos.at(-1) : p)?.dataset.piso); };
       torre.addEventListener("scroll", mover, { passive: true }); mover();
     }
     const foto = el.querySelector(".dk-figura img");
@@ -109,7 +116,7 @@ export const consejo = i => `<div class="dk-consejo"><h4>${esc(i.name)}</h4>${i.
 
 /** ¿La imagen tiene las esquinas transparentes? Entonces es una figura suelta y se planta en el tejado sin marco. */
 function recortada(img) {
-  if (/\.svg(\?|$)/i.test(img.src)) return !/\/extra-|\/extra\.svg|icons\/svg/.test(img.src);
+  if (/\.svg(\?|$)/i.test(img.src)) return true;
   try {
     const c = Object.assign(img.ownerDocument.createElement("canvas"), { width: 24, height: 24 }), g = c.getContext("2d");
     g.drawImage(img, 0, 0, 24, 24);
@@ -119,8 +126,8 @@ function recortada(img) {
 }
 /** El nombre es lo más grande de la hoja y se encoge hasta caber, sin cortarse. */
 export function encajar(el) {
-  let t = 104; const w = el.parentElement.clientWidth; if (!w) return;
-  const cabe = () => el.scrollWidth <= w + 1 && el.offsetHeight <= Math.max(120, t * 1.1);
+  const w = el.parentElement.clientWidth; let t = Math.min(190, w * 0.25); if (!w) return;
+  const cabe = () => el.scrollWidth <= w + 1 && el.offsetHeight <= Math.max(230, t * 1.3);
   do { el.style.setProperty("font-size", `${t}px`, "important"); t -= 4; } while (!cabe() && t > 30);
 }
 
@@ -135,7 +142,7 @@ export class HojaObjeto extends Comun(ItemSheetV2) {
     const c = await super._prepareContext(o), i = this.document, s = i.system;
     return Object.assign(c, {
       item: i, tipo: L(`tipo.${i.type}`), esInfancia: i.type === "infancia", esHechizo: i.type === "hechizo", esObjeto: i.type === "objeto", pie: pieDe(i), atributo: i.type === "hechizo" ? SENDAS[s.senda] : "",
-      figura: i.type === "infancia" ? retratoDe(i.name)?.img ?? (i.img.includes("/gatos/") ? i.img.replace("-cara.svg", ".svg") : i.img) : i.img,
+      figura: i.type === "infancia" ? retratoDe(i.name)?.img ?? i.img : i.img,
       sendas: Object.fromEntries(Object.keys(SENDAS).map(k => [k, L(`senda.${k}`)])), duraciones: Object.fromEntries(["", "alba", "anochecer", "antes"].map(k => [k, L(`duracion.${k || "sin"}`)])), categorias: Object.fromEntries(["reino", "raros", "animales"].map(k => [k, L(`categoria.${k}`)])),
       objetos: s.objetos?.map(o => o.nombre) ?? [], html: await enriquecer(s.descripcion, i), gatributoHTML: s.gatributo ? await enriquecer(s.gatributo.texto, i) : ""
     });

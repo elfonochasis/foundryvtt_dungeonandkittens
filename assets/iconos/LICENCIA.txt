@@ -1,12 +1,15 @@
 Iconos de https://game-icons.net (game-icons.net), licencia CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
-Recoloreados y puestos sobre una mancha de color por tools/iconos.mjs.
+Recoloreados y puestos sobre un disco de papel por tools/iconos.mjs.
 
 abacus
+astronaut-helmet
 auto-repair
 baby-face
+backpack
 badger
 bandage-roll
 basset-hound-head
+bear-head
 bed
 bee
 boar
@@ -32,11 +35,13 @@ conversation
 crab
 croc-jaws
 crossed-swords
+crown
 crown-coin
 dig-hole
 dog-bowl
 domino-mask
 duck
+evil-bat
 fairy-wand
 first-aid-kit
 flashlight
@@ -55,6 +60,7 @@ heron
 high-grass
 high-shot
 hollow-cat
+hood
 hound
 juggler
 key
@@ -71,11 +77,13 @@ megaphone
 miner
 mirror-mirror
 mouse
+mummy-head
 music-spell
 musical-notes
 night-sky
 nose-side
 oak
+oak-leaf
 octopus
 oil-drum
 paw
@@ -131,12 +139,16 @@ tightrope
 toolbox
 trail
 treasure-map
+tropical-fish
 turtle
 umbrella
 unicycle
+visored-helm
 walkie-talkie
 weight
+wheat
 whip
 wizard-staff
+wolf-howl
 wood-axe
 wrapped-sweet
