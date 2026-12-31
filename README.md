@@ -76,11 +76,11 @@ Si importaste con la versión 1.0, repítelo: las pinturas de fondo son nuevas.
 - **Volver al acabar la escena con 0 de Corazón:** el manual no dice con cuánto. El gatito vuelve al juego y sigue a 0 hasta que descanse o le cuiden.
 - **El rey Walter y otros personajes sin atributos:** el manual no los da, así que no están en el compendio.
 
-## Lo que falta por probar
+## Qué está probado
 
-- **Foundry de verdad:** el sistema se ha probado con pruebas automáticas y una partida simulada, no dentro de Foundry. La primera instalación es la prueba que falta.
-- **Foundry v13:** el código está preparado, pero tampoco se ha abierto ahí.
-- **Dos personas a la vez:** los cambios en fichas ajenas pasan por el director activo. Está probado en la simulación, no con dos ordenadores.
+- **Foundry 14.371:** probado en un Foundry de verdad, sin más módulos, con una sesión de dirección y otra de jugador a la vez: creación, tiradas, hechizos, descanso, experiencia, peticiones, riñas, compendios e importación del manual.
+- **Foundry v13:** el código está preparado, pero no se ha abierto ahí.
+- **Con otros módulos y con jugadores en ordenadores distintos:** sin probar.
 
 ## Soporte y otros sistemas
 

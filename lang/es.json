@@ -563,7 +563,7 @@
       "nuevoExtra": "Extra al vuelo",
       "extra": "Extra",
       "fuerza": "Como rival es",
-      "fuerzaTexto": "{nombre}: {p} puntos, {h} hab., {m} hechizos, {o} objetos",
+      "fuerzaTexto": "{nombre}: {p} puntos (habilidades: {h}; hechizos: {m}; objetos: {o})",
       "oMas": "{n} o más",
       "cuenta": "Atributos: {n} de {total} puntos.",
       "repartirPuntos": "Dar o quitar puntos",
@@ -713,7 +713,8 @@
       "sinHueco": "La mochila solo tiene {n} huecos.",
       "yaTiro": "{nombre} ya ha tirado.",
       "yaLoSabe": "{nombre} ya conoce {hechizo}.",
-      "sinTablas": "No se encuentra el compendio de tablas."
+      "sinTablas": "No se encuentra el compendio de tablas.",
+      "todosBien": "Nadie necesita que le curen: todos tienen el Corazón entero."
     }
   },
   "TYPES": {

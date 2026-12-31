@@ -82,7 +82,8 @@ export async function extraer(archivo, alHallar) {
       if (p !== num) {
         const pag = await pdf.getPage(p), v = pag.getViewport({ scale: 1500 / pag.getViewport({ scale: 1 }).width });
         hoja = lienzo(v.width, v.height);
-        await pag.render({ canvasContext: hoja.getContext("2d"), canvas: hoja, viewport: v }).promise;
+        // «print» no espera a que la ventana se pinte: sigue aunque se cambie de pestaña.
+        await pag.render({ canvasContext: hoja.getContext("2d"), canvas: hoja, viewport: v, intent: "print", annotationMode: 0 }).promise;
         pag.cleanup(); num = p;
       }
       await alHallar(nombre, await sacar(hoja), ++n / l.length);
@@ -109,9 +110,10 @@ export const rutaArte = n => `${CARPETA}/${n}.webp`;
 export const generica = img => !img || img.startsWith(`${RUTA}/assets/`) || img.startsWith("icons/svg/");
 /** Retrato del manual que corresponde a un nombre de extra o de infancia. */
 export function retratoDe(nombre) { const n = MISMO[nombre] ?? nombre; return hay() && RETRATOS[n] ? { img: rutaArte(slug(n)), cara: rutaArte(`${slug(n)}-cara`) } : null; }
+const retratoDeActor = a => retratoDe(a.name) ?? retratoDe(a.items?.find?.(i => i.type === "infancia")?.name ?? "");
 function cambiosDe(a) {
   if (!generica(a._source?.img ?? a.img)) return null;
-  const r = retratoDe(a.name) ?? retratoDe(a.items?.find?.(i => i.type === "infancia")?.name ?? "");
+  const r = retratoDeActor(a);
   return r ? { img: r.img, "prototypeToken.texture.src": r.cara } : null;
 }
 export function alImportarActor(a) { const c = cambiosDe(a); if (c) a.updateSource(c); }
@@ -162,10 +164,18 @@ export async function importarArte() {
     await game.settings.set(ID, "arte", { listo: true, version: VERSION_ARTE });
     aplicarArte();
     for (const a of game.actors) { const c = cambiosDe(a); if (c) await a.update(c); }
+    await vestirTokens();
     await crearMapas();
     ui.notifications.info(L("arte.listo", { n }));
   } catch (e) { console.error("Dungeons & Kittens |", e); ui.notifications.error(e.message); }
   finally { ui.notifications.remove?.(aviso); }
+}
+/** Los tokens que ya estaban en una escena no siguen al prototipo. */
+export async function vestirTokens() {
+  for (const e of game.scenes) {
+    const l = e.tokens.filter(t => t.actor && generica(t.texture?.src)).map(t => ({ _id: t.id, "texture.src": retratoDeActor(t.actor)?.cara })).filter(t => t["texture.src"]);
+    if (l.length) await e.updateEmbeddedDocuments("Token", l);
+  }
 }
 /** Escenas con la portada y los dos mapas del manual (85 y 104). */
 async function crearMapas() {

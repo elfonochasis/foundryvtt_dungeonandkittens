@@ -34,7 +34,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
       rasgo(_e, el) { this.e.rasgo = el.dataset.k; this.render(); },
       async azarRasgo() { const [f, c] = casillaRasgo(await dado6(), await dado6()); this.e.rasgo = L(`rasgo.${RASGOS[f][c]}`); this.render(); },
       azarNombre() { this.e.nombre = NOMBRES[Math.floor(Math.random() * NOMBRES.length)]; this.render(); },
-      terminar() { return this.#terminar(); }
+      async terminar() { if (this._acabando) return; this._acabando = true; try { await this.#terminar(); } finally { this._acabando = false; } } // Dos clics no crean dos mochilas.
     }
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/creacion.hbs`, scrollable: [""] } };

@@ -12,8 +12,8 @@
 
 **Configurar ajustes → Dungeons & Kittens → Soporte y otros sistemas** abre una [incidencia](https://github.com/elfonochasis/foundryvtt_dungeonandkittens/issues) o un correo con el diagnóstico relleno.
 
-## Lo que falta por probar
+## Qué está probado
 
-- **Foundry de verdad:** el sistema se ha probado con pruebas automáticas y una partida simulada, no dentro de Foundry. La primera instalación es la prueba que falta.
-- **Foundry v13:** el código está preparado, pero tampoco se ha abierto ahí.
-- **Dos personas a la vez:** los cambios en fichas ajenas pasan por el director activo. Está probado en la simulación, no con dos ordenadores.
+- **Foundry 14.371:** probado en un Foundry de verdad, sin más módulos, con una sesión de dirección y otra de jugador a la vez: creación, tiradas, hechizos, descanso, experiencia, peticiones, riñas, compendios e importación del manual.
+- **Foundry v13:** el código está preparado, pero no se ha abierto ahí.
+- **Con otros módulos y con jugadores en ordenadores distintos:** sin probar.

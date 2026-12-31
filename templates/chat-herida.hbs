@@ -1,5 +1,5 @@
 <article class="dk-carta dk-herida">
-  <header><img src="{{img}}" alt=""><div><h3>{{#if tipo}}{{rotulo}}{{else}}{{L 'rina.fuera' nombre=nombre}}{{/if}}</h3><p>{{nombre}}</p></div></header>
+  <header><img src="{{img}}" alt=""><div><h3>{{#if tipo}}{{rotulo}}{{else}}{{L 'rina.fuera' nombre=nombre}}{{/if}}</h3>{{#if tipo}}<p>{{nombre}}</p>{{/if}}</div></header>
   <p>{{#if tipo}}{{texto}}{{else}}{{L 'rina.tiraHerida'}}{{/if}}</p>
   {{#if dias}}<p class="dk-hecho">{{L 'herida.dias' n=dias}}</p>{{/if}}{{#if perdido}}<p class="dk-hecho">{{L 'herida.perdido' atributo=perdido}}</p>{{/if}}
   <div class="dk-botones"><button type="button" data-dk="herida" class="dk-principal"><i class="fa-solid fa-dice"></i>{{L 'herida.tirar'}}</button><button type="button" data-dk="pierde-fuerte">{{L 'herida.pierde' atributo=(L 'atr.fuerte')}}</button><button type="button" data-dk="pierde-listo">{{L 'herida.pierde' atributo=(L 'atr.listo')}}</button><button type="button" data-dk="pierde-mono">{{L 'herida.pierde' atributo=(L 'atr.mono')}}</button></div>

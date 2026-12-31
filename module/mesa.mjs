@@ -103,8 +103,8 @@ PETICIONES.abrazo = async ({ de, uuid }, usuario) => {
   await x.curar(1);
   await nota(L("accion.abrazar"), L("mesa.abrazo", { nombre: a.name, otro: x.name }), { actor: a });
 };
-const aQuien = async (titulo, texto, l, icono) => (l.length ? dialogo(titulo, `<p>${esc(texto)}</p>${campo(L("palabra.aQuien"), lista("uuid", Object.fromEntries(l.map(o => [o.uuid, `${o.name} (${o.system.corazon.value}/${o.system.corazon.max})`]))))}`, [boton("ok", titulo, icono, (_e, b) => b.form.elements.uuid.value, { default: true })], { icono: `fa-solid ${icono}` }) : avisar(L("avisos.sinCompas")));
-export async function abrazar(a) { const u = await aQuien(L("accion.abrazar"), L("mesa.abrazarTexto"), compas(a), "fa-heart"); return u && pedir("abrazo", { de: a.uuid, uuid: u }); }
+const aQuien = async (titulo, texto, todos, icono, l = todos.filter(o => o.system.corazon.value < o.system.corazon.max)) => (todos.length && !l.length ? avisar(L("avisos.todosBien")) : l.length ? dialogo(titulo, `<p>${esc(texto)}</p>${campo(L("palabra.aQuien"), lista("uuid", Object.fromEntries(l.map(o => [o.uuid, `${o.name} (${o.system.corazon.value}/${o.system.corazon.max})`]))))}`, [boton("ok", titulo, icono, (_e, b) => b.form.elements.uuid.value, { default: true })], { icono: `fa-solid ${icono}` }) : avisar(L("avisos.sinCompas")));
+export async function abrazar(a) { if (!a.system.amiaustad?.value) return avisar(L("avisos.sinAmiaustad", { nombre: a.name })); const u = await aQuien(L("accion.abrazar"), L("mesa.abrazarTexto"), compas(a), "fa-heart"); return u && pedir("abrazo", { de: a.uuid, uuid: u }); }
 /** Cuidar (53): una tirada de Listo con éxito cura 1, una vez por media jornada. */
 export async function cuidar(a) {
   const u = await aQuien(L("accion.cuidar"), L("mesa.cuidarTexto"), compas(a), "fa-kit-medical"), x = u && actorDe(u);
@@ -162,10 +162,10 @@ export async function mejorar(a) {
   const id = await dialogo(L("mejora.titulo", { n: x }), `<div class="dk-tienda">${["atributos", "mochila", "habilidades", "hechizos"].map(grupo).join("")}</div>`, [boton("ok", L("mejora.gastar"), "fa-star", (_e, b) => new FormData(b.form).get("que"), { default: true })], { icono: "fa-solid fa-star", ancho: 560 });
   const q = l.find(q => q.id === id);
   if (!q || a.system.experiencia.value < q.c) return;
-  const [t, k] = q.id.split(":"), u = { "system.experiencia.value": a.system.experiencia.value - q.c };
-  if (t === "atr") { u[`system.atributos.${k}`] = s.atributos[k] + 1; if (k === "mono") u["system.amiaustad.value"] = s.amiaustad.value + 1; else u["system.corazon.value"] = s.corazon.value + 1; } // Suben también los puntos (42).
-  if (t === "hab") u["system.habilidades"] = [...s.habilidades, k];
-  if (t === "hueco") u["system.huecos"] = s.huecos + 1;
+  const ahora = a.system, [t, k] = q.id.split(":"), u = { "system.experiencia.value": a.system.experiencia.value - q.c };
+  if (t === "atr") { u[`system.atributos.${k}`] = ahora.atributos[k] + 1; if (k === "mono") u["system.amiaustad.value"] = ahora.amiaustad.value + 1; else u["system.corazon.value"] = ahora.corazon.value + 1; } // Suben también los puntos (42).
+  if (t === "hab") u["system.habilidades"] = [...ahora.habilidades, k];
+  if (t === "hueco") u["system.huecos"] = ahora.huecos + 1;
   if (t === "hec") { const o = (await p.getDocument(k)).toObject(); delete o._id; await a.createEmbeddedDocuments("Item", [o]); }
   await a.update(u);
   return nota(L("mejora.hecho"), L("mejora.hechoTexto", { nombre: a.name, que: q.t, n: q.c }), { actor: a });
@@ -201,7 +201,8 @@ PETICIONES.responder = async ({ id, r }, usuario) => {
   if (i < 0) d.respuestas.push(limpio); else d.respuestas[i] = limpio;
   await repintar(m, { respuestas: d.respuestas });
 };
-const puedeResponder = d => !d.cerrada && !(d.tipo === "larga" && (VISTAS.peticion(d).suma >= d.meta || (d.limite && d.respuestas.length >= d.limite)));
+const yaContesto = d => { const a = miGatito(); return d.tipo !== "larga" && !game.user.isGM && !!a && d.respuestas.some(r => r.uuid === a.uuid); };
+const puedeResponder = (d, ...x) => (d => !d.cerrada && !(d.tipo === "larga" && (VISTAS.peticion(d).suma >= d.meta || (d.limite && d.respuestas.length >= d.limite))))(d, ...x) && !yaContesto(d);
 BOTONES.responder = {
   puede: puedeResponder,
   async hacer(m, d, _x, ev) {

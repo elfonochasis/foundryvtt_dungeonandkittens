@@ -149,7 +149,7 @@ PETICIONES.amiaustad = async ({ id, uuid }, usuario) => {
   await informar(m, true);
 };
 BOTONES.amiaustad = {
-  puede: d => d.nivel >= 4 && abierta(d) && cuentas(d).exitos < 4 && (game.user.isGM || !!pagador(d)),
+  puede: d => d.nivel >= 4 && abierta(d) && cuentas(d).exitos < 4 && !!pagador(d), // Los rivales no tienen Amiaustad.
   async hacer(m, d) {
     const a = pagador(d);
     if (!a) return avisar(L("avisos.sinGatito"));

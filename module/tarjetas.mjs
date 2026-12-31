@@ -75,11 +75,14 @@ export async function pedir(accion, datos = {}) {
 /** accion → { puede(datos, mensaje, dataset), hacer(mensaje, datos, dataset, evento) } */
 export const BOTONES = {};
 export const esMio = uuid => game.user.isGM || !!actorDe(uuid)?.isOwner;
+const CABEZA = () => { const p = Handlebars.partials.dkGato; return typeof p === "function" ? p({}) : p ?? ""; };
 export function prepararMensaje(mensaje, html) {
   const f = mensaje.flags?.[ID];
   if (!f) return;
   const raiz = html instanceof HTMLElement ? html : html[0];
   raiz.classList.add("dk-mensaje");
+  // Foundry quita los SVG del contenido al guardarlo: la cabeza de cada dado se pone al pintar.
+  for (const d of raiz.querySelectorAll(".dk-dado:not(.pata)")) if (!d.querySelector("svg")) d.insertAdjacentHTML("afterbegin", CABEZA());
   for (const el of raiz.querySelectorAll("[data-dk]")) {
     const b = BOTONES[el.dataset.dk];
     if (!b || (b.puede && !b.puede(f.datos, mensaje, el.dataset))) { if ("dkFijo" in el.dataset) { el.disabled = true; continue; } el.remove(); continue; }

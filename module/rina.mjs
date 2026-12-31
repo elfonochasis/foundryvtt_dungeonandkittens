@@ -48,7 +48,7 @@ async function empezar(c) {
 /** Meterse en una riña de garras cuesta 1 punto de amiaustad; quien no lo tiene, debe huir (56). */
 async function sacarGarras(c, ids) {
   const l = [];
-  for (const x of c.combatants.filter(x => x.actor?.type === "gatito")) {
+  for (const x of c.combatants.filter(x => x.actor?.type === "gatito" && !x.actor.system.fuera)) {
     if (!ids.includes(x.id)) { l.push(L("rina.noEntra", { nombre: x.name })); continue; }
     l.push(await x.actor.gastarAmiaustad() ? L("rina.entra", { nombre: x.name }) : L("rina.debeHuir", { nombre: x.name }));
   }
@@ -57,7 +57,7 @@ async function sacarGarras(c, ids) {
 /** Una riña de colmillos puede ir a peor (57). */
 export async function irAPeor(c) {
   if (!game.user.isGM) return avisar(L("avisos.soloNarradora"));
-  const g = c.combatants.filter(x => x.actor?.type === "gatito");
+  const g = c.combatants.filter(x => x.actor?.type === "gatito" && !x.actor.system.fuera && !x.isDefeated);
   const r = await dialogo(L("rina.irAPeor"), `<p>${esc(L("rina.irAPeorTexto"))}</p>${g.map(x => casilla("quien", `${x.name} (${cuantos("amiaustad", x.actor.system.amiaustad.value)})`, x.actor.system.amiaustad.value > 0, x.id)).join("")}${casilla("calmar", L("rina.calmar"))}`,
     [boton("ok", L("rina.irAPeor"), "fa-hand-back-fist", (_e, b) => { const v = new FormData(b.form); return { quienes: v.getAll("quien"), calmar: v.has("calmar") }; }, { default: true })], { ancho: 500 });
   if (!r) return;
@@ -114,10 +114,10 @@ export const quitarHerida = (a, id) => a.update({ "system.heridas": a.system.toO
 /* ---------- Rastreador ---------- */
 export function vestirRastreador(app, html) {
   const c = app.viewed ?? game.combat, raiz = html instanceof HTMLElement ? html : html?.[0];
+  raiz?.querySelector(".dk-iniciativa")?.remove(); // También al acabar la riña.
   if (!raiz || !(c instanceof DKCombat)) return;
   raiz.classList.add("dk-rastreador");
   const doc = raiz.ownerDocument, crea = (t, clase, texto) => Object.assign(doc.createElement(t), { className: clase, textContent: texto ?? "" });
-  raiz.querySelector(".dk-iniciativa")?.remove();
   const listaEl = raiz.querySelector(".combat-tracker") ?? raiz.querySelector("ol");
   if (c.started && listaEl) {
     const caja = crea("section", `dk-iniciativa ${c.bando} ${c.tipo}`), t = crea("p", "", L(`rina.${c.tipo}`));

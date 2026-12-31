@@ -89,7 +89,7 @@ class ChatMessage extends Documento {
   static get implementation() { return ChatMessage; }
   static getSpeaker({ actor } = {}) { return { alias: actor?.name }; }
   static applyMode(d) { return d; }
-  static async create(d) { JSON.stringify(d.flags); const m = new ChatMessage(d); game.messages.set(m.id, m); return m; }
+  static async create(d) { if (/<svg/i.test(d.content)) throw new Error("Foundry quita los SVG del chat"); JSON.stringify(d.flags); const m = new ChatMessage(d); game.messages.set(m.id, m); return m; }
 }
 
 const comoUsuario = async (u, f) => { const a = game.user; game.user = u; game.userId = u.id; try { return await f(); } finally { game.user = a; game.userId = a.id; } };

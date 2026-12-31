@@ -83,7 +83,7 @@ export class DKItem extends Item {
 
 /** Los gatitos de la partida: los que lleva algún jugador o, si no hay, todos. */
 export function gatitos() {
-  const todos = game.actors.filter(a => a.type === "gatito"), con = todos.filter(a => a.hasPlayerOwner);
+  const todos = game.actors.filter(a => a.type === "gatito"), con = todos.filter(a => a.hasPlayerOwner || a.getActiveTokens?.().length);
   return con.length ? con : todos;
 }
 export function miGatito() {

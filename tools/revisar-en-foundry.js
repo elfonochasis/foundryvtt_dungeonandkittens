@@ -10,7 +10,7 @@
   const rgba = c => { lienzo.clearRect(0, 0, 1, 1); lienzo.fillStyle = "#000"; lienzo.fillStyle = c; lienzo.fillRect(0, 0, 1, 1); return [...lienzo.getImageData(0, 0, 1, 1).data]; };
   const luz = a => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(a[0]) + .7152 * f(a[1]) + .0722 * f(a[2]); };
   // Sobre una imagen o un degradado no se puede calcular: eso se mira a ojo.
-  const fondo = e => { for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== "none") return null; const a = rgba(s.backgroundColor); if (a[3] > 200) return a; } return null; };
+  const fondo = e => { for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== "none") return null; const p = getComputedStyle(e, "::before"), q = p.content !== "none" && p.position === "absolute" && p.inset === "0px" ? rgba(p.backgroundColor) : null; if (q?.[3] > 200) return q; const a = rgba(s.backgroundColor); if (a[3] > 200) return a; } return null; };
 
   const mira = async (raiz, nombre) => {
     const di = (que, e, t) => avisos.push({ ventana: nombre, fallo: que, donde: e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""), texto: t.trim().slice(0, 40) });

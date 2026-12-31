@@ -30,6 +30,8 @@ const Comun = Base => class extends HandlebarsApplicationMixin(Base) {
   }
 };
 
+/** Quien solo mira la hoja (o la abre de un compendio) también puede moverse por ella y abrir lo que lleva: Foundry apaga todos los botones. */
+const encender = hoja => { if (!hoja.isEditable) for (const b of hoja.element.querySelectorAll("[data-action=piso], [data-action=abrirItem], [data-action=compendio], [data-action=contar]")) b.disabled = false; };
 /** Rótulo como los del manual: las íes llevan orejas de gato en vez de punto. */
 export function rotulo(t) { const s = foundry.utils.escapeHTML?.(String(t ?? "")) ?? esc(t); return new Handlebars.SafeString(`<span class="dk-oculto">${s}</span><span aria-hidden="true">${s.replace(/i(?![a-z]*;)/g, '<i class="dk-i">ı</i>')}</span>`); }
 /* ---------- Gatitos: el camino, tramo a tramo ---------- */
@@ -54,7 +56,7 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
       async cofre(_e, el) { const i = itemDe(this, el), a = this.document; if (i.system.cofre && !i.system.libre && a.esGatito && a.ocupados >= a.huecos) return avisar(L("avisos.sinHueco", { n: a.huecos })); await i.update({ "system.cofre": !i.system.cofre }); },
       vender(_e, el) { vender(this.document, itemDe(this, el)); }, pasar(_e, el) { pasar(this.document, itemDe(this, el)); },
       moneda(_e, el) { this.document.update({ "system.monedas": Math.max(0, this.document.system.monedas + Number(el.dataset.d)) }); },
-      nuevo(_e, el) { const t = el.dataset.tipo; this.document.createEmbeddedDocuments("Item", [t === "hechizo" ? { name: L("palabra.hechizoNuevo"), type: "hechizo" } : t === "comun" ? { name: L("palabra.objetoNuevo"), type: "objeto", system: { purrecioso: false } } : objetoVacio(L("palabra.objetoNuevo"))]).then(l => l?.[0]?.sheet.render({ force: true })); },
+      nuevo(_e, el) { const t = el.dataset.tipo; this.document.createEmbeddedDocuments("Item", [t === "hechizo" ? { name: L("palabra.hechizoNuevo"), type: "hechizo" } : t === "comun" ? { name: L("palabra.objetoNuevo"), type: "objeto", system: { purrecioso: false } } : objetoVacio(L("palabra.objetoNuevo"))]).then(l => { const h = l?.[0]?.sheet; if (h) { h.editando = true; h.render({ force: true }); } }); },
       compendio(_e, el) { game.packs.get(`${ID}.${el.dataset.pack}`)?.render({ force: true }); },
       quitarHerida(_e, el) { quitarHerida(this.document, el.dataset.id); },
       importar() { importarArte(); },
@@ -89,6 +91,7 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
   }
   async _onRender(c, o) {
     await super._onRender(c, o);
+    encender(this);
     const el = this.element, torre = el.querySelector(".dk-torre");
     el.classList.toggle("dk-editando", c.editando);
     if (torre && this._torre !== torre) {
@@ -97,6 +100,8 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
       // El índice marca por qué tramo se va.
       const mover = () => { const t = torre.scrollTop, k = t / Math.max(1, torre.scrollHeight - torre.clientHeight); const p = pisos.filter(p => p.offsetTop <= t + torre.clientHeight * 0.35).at(-1) ?? pisos[0]; for (const b of botones) b.toggleAttribute("aria-current", b.dataset.a === (k > 0.985 ? pisos.at(-1) : p)?.dataset.piso); };
       torre.addEventListener("scroll", mover, { passive: true }); mover();
+      // Al pintar por primera vez la ventana aún no tiene su ancho, y después se puede estirar: se mide cuando cambia.
+      this._medidor?.disconnect(); this._medidor = new ResizeObserver(() => { mover(); const n = torre.querySelector(".dk-nombre"); if (n) encajar(n); }); this._medidor.observe(torre);
     }
     const foto = el.querySelector(".dk-figura img");
     if (foto) { const ver = () => foto.closest(".dk-figura").classList.toggle("dk-marco", !recortada(foto)); foto.complete && foto.naturalWidth ? ver() : foto.addEventListener("load", ver, { once: true }); }
@@ -105,6 +110,7 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
     for (const x of el.querySelectorAll("[data-prueba]")) x.addEventListener("dragstart", ev => { ev.stopPropagation(); ev.dataTransfer.setData("text/plain", JSON.stringify({ type: "DKPrueba", nombre: `${this.document.name}: ${x.dataset.nombre}`, uuid: this.document.uuid, que: x.dataset.prueba })); });
     for (const x of el.querySelectorAll("[data-suma]")) x.addEventListener("change", ev => { const t = ev.target.value.trim(), v = foundry.utils.getProperty(this.document, ev.target.name); if (/^[+-]\d+$/.test(t)) ev.target.value = Math.max(0, v + Number(t)); }, { capture: true });
   }
+  _onClose(o) { this._medidor?.disconnect(); this._medidor = this._torre = null; super._onClose(o); }
   async _onDropItem(ev, item) {
     if (item?.type === "infancia" && this.isEditable) { if (!this.document.infancia || await confirmar(item.name, L("creacion.cambiar"))) await ponerInfancia(this.document, item, { objetos: !this.document.purreciosos.length }); return item; }
     if (item?.type === "hechizo" && item.parent !== this.document && this.document.items.some(i => i.type === "hechizo" && i.name === item.name)) { avisar(L("avisos.yaLoSabe", { nombre: this.document.name, hechizo: item.name })); return null; }
@@ -124,11 +130,18 @@ function recortada(img) {
     return [a(0, 0), a(23, 0), a(1, 6), a(22, 6)].filter(v => v < 40).length >= 3;
   } catch { return false; } // Una imagen de otro servidor no se puede leer.
 }
-/** El nombre es lo más grande de la hoja y se encoge hasta caber, sin cortarse. */
+/** El nombre es lo más grande de la hoja: se encoge hasta caber y, si quedaría pequeño, se parte en renglones. */
 export function encajar(el) {
-  const w = el.parentElement.clientWidth; let t = Math.min(190, w * 0.25); if (!w) return;
-  const cabe = () => el.scrollWidth <= w + 1 && el.offsetHeight <= Math.max(230, t * 1.3);
-  do { el.style.setProperty("font-size", `${t}px`, "important"); t -= 4; } while (!cabe() && t > 30);
+  const w = el.parentElement.clientWidth, mayor = Math.min(190, w * 0.25); if (!w) return;
+  const medir = (renglones, minimo) => {
+    el.style.setProperty("white-space", renglones ? "normal" : "nowrap", "important");
+    for (let t = mayor; ; t -= 4) {
+      el.style.setProperty("font-size", `${t}px`, "important");
+      const cabe = el.scrollWidth <= w + 1 && el.offsetHeight <= (renglones ? (w < 520 ? 135 : 210) : Math.max(230, t * 1.3));
+      if (cabe || t <= minimo) return cabe;
+    }
+  };
+  if (!medir(false, 64)) medir(true, 26);
 }
 
 export class HojaGatito extends HojaPersonaje { static DEFAULT_OPTIONS = { classes: ["dk-gatito"] }; }
@@ -138,6 +151,7 @@ export class HojaExtra extends HojaPersonaje { static DEFAULT_OPTIONS = { classe
 export class HojaObjeto extends Comun(ItemSheetV2) {
   static DEFAULT_OPTIONS = { classes: ["dk-objeto"], position: { width: 540, height: 620 }, actions: { contar() { const i = this.document; crearTarjeta("nota", { titulo: i.name, html: i.type === "infancia" ? i.system.gatributo.texto : i.system.descripcion, img: i.img, pie: pieDe(i) }, { actor: i.actor }); } } };
   static PARTS = { ficha: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
+  async _onRender(c, o) { await super._onRender(c, o); encender(this); }
   async _prepareContext(o) {
     const c = await super._prepareContext(o), i = this.document, s = i.system;
     return Object.assign(c, {
