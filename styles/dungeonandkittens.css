@@ -236,3 +236,8 @@ body:not(.dk-con-arte) .dk-editando .dk-sinfigura .dk-figura { width: 130px; hei
 .dk-consejo { max-width: 340px; text-align: left; color: inherit; & h4 { margin: 0 0 4px; font: 400 20px "DK Letrero", serif; } & p { margin: 0 0 5px; } & small { font-style: italic; opacity: .85; } }
 body.dk-con-arte.system-dungeonandkittens #pause img, body.dk-con-arte.system-dungeonandkittens #game-pause img { content: var(--dk-logo); animation: none; opacity: 1; width: 320px; height: auto; }
 @media (prefers-reduced-motion: reduce) { .dungeonandkittens *, .dk-mensaje * { animation: none !important; transition: none !important; } }
+
+/* Texto largo de un <prose-mirror toggled> cerrado: que crezca con la hoja en vez de quedarse en un recuadro con su propio scroll. */
+prose-mirror.inactive { height: auto; overflow: visible; }
+prose-mirror.inactive > .editor-content { position: relative; height: auto; overflow: visible; inset: auto; }
+prose-mirror.active { min-height: 260px; }
