@@ -72,7 +72,7 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
   static PARTS = { torre: { template: `${RUTA}/templates/gatito.hbs`, scrollable: [".dk-torre"] } };
   async _prepareContext(o) {
     const c = await super._prepareContext(o), a = this.document, s = a.system, g = a.esGatito, combate = rina(), mio = combate?.combatants.find(x => x.actor?.uuid === a.uuid);
-    const puntos = (k, x) => Array.from({ length: Math.max(x.max, x.value) }, (_, i) => ({ n: i + 1, lleno: i < x.value, extra: k === "corazon" && i >= x.max - (s.corazon.extra ?? 0) }));
+    const puntos = (k, x) => Array.from({ length: Math.min(200, Math.max(x.max, x.value)) }, (_, i) => ({ n: i + 1, lleno: i < x.value, extra: k === "corazon" && i >= x.max - (s.corazon.extra ?? 0) }));
     const obj = i => ({ i, id: i.id, nombre: i.name, img: i.img, s: i.system, pie: pieDe(i) });
     const purr = a.purreciosos, enHueco = purr.filter(i => !i.system.libre), habs = HABILIDADES.map(k => ({ k, nombre: L(`hab.${k}`), texto: L(`habTexto.${k}`), sabe: a.sabe(k), atributo: SUGERIDO[k] })).sort((x, y) => x.nombre.localeCompare(y.nombre, "es"));
     return Object.assign(c, {
@@ -84,7 +84,7 @@ class HojaPersonaje extends Comun(ActorSheetV2) {
       sabidas: habs.filter(h => h.sabe), otras: habs.filter(h => !h.sabe), todas: habs,
       hechizos: a.de("hechizo").sort((x, y) => x.system.nivel - y.system.nivel || x.name.localeCompare(y.name, "es")).map(i => ({ ...obj(i), atributo: SENDAS[i.system.senda], senda: L(`senda.${i.system.senda}`), dura: i.system.duracion ? L(`duracion.${i.system.duracion}`) : "" })), sinMiaugia: s.sinMiaugia,
       activos: a.de("hechizo").filter(i => i.system.activo).map(i => ({ id: i.id, nombre: i.name, dura: L(`duracion.${i.system.duracion || "sin"}`) })),
-      mochila: enHueco.map(obj), libres: purr.filter(i => i.system.libre).map(obj), vacios: g ? Array.from({ length: Math.max(0, a.huecos - enHueco.length) }) : [], ocupados: enHueco.length, huecos: g ? a.huecos : 0, demas: g && enHueco.length > a.huecos,
+      mochila: enHueco.map(obj), libres: purr.filter(i => i.system.libre).map(obj), vacios: g ? Array.from({ length: Math.min(200, Math.max(0, a.huecos - enHueco.length)) }) : [], ocupados: enHueco.length, huecos: g ? a.huecos : 0, demas: g && enHueco.length > a.huecos,
       comunes: a.de("objeto").filter(i => !i.system.purrecioso && !i.system.cofre).map(obj), cofre: a.de("objeto").filter(i => i.system.cofre).map(obj),
       heridas: s.heridas.map(h => ({ ...h, nombre: L(`herida.${HERIDAS[h.tipo].clave}.nombre`), texto: L(`herida.${HERIDAS[h.tipo].clave}.texto`), quedan: h.dias ? cuantos("dias", h.dias) : "" })),
       rina: mio && { tipo: L(`rina.${combate.tipo}`), garras: combate.tipo === "garras", leToca: combate.disponible(mio) && combate.lado(mio) === combate.bando, reserva: combate.reserva[combate.lado(mio)] },
