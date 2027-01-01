@@ -1,3 +1,4 @@
+import "./i18n-simulado.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { COSTES, accidente, casillaRasgo, categoriaInfancia, conAmiaustad, corazonMaximo, cuantosDados, defender, exitosDe, grupoSale, hayTriple, resultado, revisarCreacion, siguienteBando } from "../module/reglas.mjs";

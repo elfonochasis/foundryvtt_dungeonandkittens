@@ -22,6 +22,8 @@ https://github.com/elfonochasis/foundryvtt_dungeonandkittens/releases/latest/dow
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_dungeonandkittens/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## La hoja
 
 Es un camino que baja por las pinturas del manual: la casa del árbol, la charca de los hechizos, la mochila y la hoguera, con los datos en papel rasgado entre una y otra. La letra, las cabezas de gato y la mochila siguen la hoja oficial. El diseño está explicado en [`DESIGN.md`](DESIGN.md).
@@ -81,6 +83,10 @@ Si importaste con la versión 1.0, repítelo: las pinturas de fondo son nuevas.
 - **Foundry 14.371:** probado en un Foundry de verdad, sin más módulos, con una sesión de dirección y otra de jugador a la vez: creación, tiradas, hechizos, descanso, experiencia, peticiones, riñas, compendios e importación del manual.
 - **Foundry v13:** el código está preparado, pero no se ha abierto ahí.
 - **Con otros módulos y con jugadores en ordenadores distintos:** sin probar.
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_dungeonandkittens/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 
