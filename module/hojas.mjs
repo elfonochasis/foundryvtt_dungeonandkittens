@@ -7,6 +7,7 @@ import { quitarHerida } from "./rina.mjs";
 import { atacar, ayudar, defenderse, estorbar, huir, nivelReglas, rendirse, rina, tirar } from "./tirada.mjs";
 import { avisar, confirmar, crearTarjeta, esc, nota } from "./tarjetas.mjs";
 
+import { delFormulario } from "./guardado.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
 const enriquecer = (t, doc) => foundry.applications.ux.TextEditor.implementation.enrichHTML(t ?? "", { relativeTo: doc, secrets: doc.isOwner });
@@ -15,6 +16,8 @@ const suave = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "a
 const PISOS = [["alturas", "fa-cat"], ["escuela", "fa-dice"], ["biblioteca", "fa-wand-magic-sparkles"], ["mercado", "fa-bag-shopping"], ["taberna", "fa-fire"], ["mazmorra", "fa-feather"]];
 
 const Comun = Base => class extends HandlebarsApplicationMixin(Base) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: [ID, "dk-ventana"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
